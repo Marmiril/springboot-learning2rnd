@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieRequest;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieResponse;
+import com.angel.springbootlearning.persistence3.ex54.dto.MovieUpdate;
 import com.angel.springbootlearning.persistence3.ex54.mapper.MovieMapper;
 import com.angel.springbootlearning.persistence3.ex54.service.MovieService;
 
@@ -76,5 +79,8 @@ public class MovieController {
 
     @PostMapping
     public ResponseEntity<MovieResponse> createMovie(@RequestBody MovieRequest request) { return ResponseEntity.ok(service.createMovie(request)); }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MovieResponse> updateMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.updateMovie(id, request)); }
     
 }

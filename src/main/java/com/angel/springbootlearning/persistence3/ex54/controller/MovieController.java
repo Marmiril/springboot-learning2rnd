@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -83,4 +84,6 @@ public class MovieController {
     @PutMapping("/{id}")
     public ResponseEntity<MovieResponse> updateMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.updateMovie(id, request)); }
     
+    @PatchMapping("/{id}")
+    public ResponseEntity<MovieResponse> patchMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.patchMovie(id, request)); }
 }

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;
+import com.angel.springbootlearning.persistence3.ex54.dto.MovieResponse;
 import com.angel.springbootlearning.persistence3.ex54.mapper.MovieMapper;
 import com.angel.springbootlearning.persistence3.ex54.service.MovieService;
 
@@ -39,5 +40,11 @@ public class MovieController {
     ) {
         return ResponseEntity.ok(service.searchMovies(name, director, year, stock, value, minYear, maxYear, minValue, maxValue));
     }
+
+    @GetMapping
+    public ResponseEntity<MovieResponse> getMovieById(Long id) { return ResponseEntity.ok(service.getMovieById(id)); }
+
+    
+
 
 }

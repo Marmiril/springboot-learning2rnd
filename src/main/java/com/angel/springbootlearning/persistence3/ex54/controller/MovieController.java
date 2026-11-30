@@ -46,12 +46,13 @@ public class MovieController {
     public ResponseEntity<MovieResponse> getMovieById(@PathVariable Long id) { return ResponseEntity.ok(service.getMovieById(id)); }
 
     @GetMapping("by-name/{name}")
-    public ResponseEntity<ListMovieResponse> getMovieByName(@PathVariable String name) { return ResponseEntity.ok(service.getMovieByName(name)); }
+    public ResponseEntity<ListMovieResponse> getMoviesByName(@PathVariable String name) { return ResponseEntity.ok(service.getMovieByName(name)); }
 
     @GetMapping("/by-director/{director}") 
     public ResponseEntity<ListMovieResponse> getMoviesByDirector(@PathVariable String director) { return ResponseEntity.ok(service.getMoviesByDirector(director)); }
 
-    @GetMapping("{name}/{director")
+    @GetMapping("{name}/{director}")
+    public ResponseEntity<MovieResponse> getMovieByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.getMovieByNameAndDirector(name, director)); }
 
     @GetMapping("/by-year/{year}")
     public ResponseEntity<ListMovieResponse> getMoviesByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.getByYear(year)); }

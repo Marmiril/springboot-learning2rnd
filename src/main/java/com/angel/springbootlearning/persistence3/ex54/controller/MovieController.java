@@ -59,4 +59,7 @@ public class MovieController {
 
     @GetMapping("/by-stock/{stock}")
     public ResponseEntity<ListMovieResponse> getMoviesByStock(@PathVariable Integer stock) { return ResponseEntity.ok(service.getByStock(stock)); }
+
+    @GetMapping("/by-value/{value}")
+    public ResponseEntity<ListMovieResponse> getMoviesByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.getByValue(value)); }
 }

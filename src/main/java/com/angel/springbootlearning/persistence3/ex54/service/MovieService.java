@@ -94,12 +94,18 @@ public class MovieService {
         );
     }
 
-    public MovieResponse getMovieByName(String name) {
-        Movie movie = repository.findByNameIgnoreCase(name).orElseThrow(() -> new MovieNotFound(name));
-        return new MovieResponse(
-            mapper.toResponse(movie),
-            "Movie found with name: " + name + " successfully!"
-        );
+    public ListMovieResponse getMovieByName(String name) {
+        
+        List<Movie> movies = repository.findByNameIgnoreCase(name);
+        if (movies.isEmpty()) { throw new MovieNotFound(name); }
+        
+        List<MovieResponse> responses = movies.stream()
+            .map(movie -> new MovieResponse(
+                mapper.toResponse(movie),
+                "Movie found with name: " + name + " successfully!"
+        ))
+        .toList();
+        return new ListMovieResponse(responses);
     }
 
     public ListMovieResponse getMoviesByDirector(String director) {

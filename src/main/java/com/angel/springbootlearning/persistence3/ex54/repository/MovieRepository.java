@@ -10,7 +10,7 @@ import com.angel.springbootlearning.persistence3.ex54.model.Movie;
 
 public interface MovieRepository extends JpaRepository <Movie, Long> {
 
-    Optional<Movie>findByNameIgnoreCase(String name);
+    List<Movie>findByNameIgnoreCase(String name);
 
     List<Movie>findByDirectorIgnoreCase(String name);
 

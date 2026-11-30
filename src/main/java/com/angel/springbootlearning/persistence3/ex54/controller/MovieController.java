@@ -56,4 +56,7 @@ public class MovieController {
 
     @GetMapping("/by-year/{year}")
     public ResponseEntity<ListMovieResponse> getMoviesByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.getByYear(year)); }
+
+    @GetMapping("/by-stock/{stock}")
+    public ResponseEntity<ListMovieResponse> getMoviesByStock(@PathVariable Integer stock) { return ResponseEntity.ok(service.getByStock(stock)); }
 }

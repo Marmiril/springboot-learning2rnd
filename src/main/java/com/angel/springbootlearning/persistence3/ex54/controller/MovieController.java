@@ -57,14 +57,18 @@ public class MovieController {
     @GetMapping("/by-year/{year}")
     public ResponseEntity<ListMovieResponse> getMoviesByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.getByYear(year)); }
 
+    @GetMapping("/year/between/{minYear}/{maxYear}")
+    public ResponseEntity<ListMovieResponse> getMoviesByBetweenYears(@PathVariable Integer minYear, @PathVariable Integer maxYear) { return ResponseEntity.ok(service.getByYearBetween(minYear, maxYear)); }
+
     @GetMapping("/by-stock/{stock}")
     public ResponseEntity<ListMovieResponse> getMoviesByStock(@PathVariable Integer stock) { return ResponseEntity.ok(service.getByStock(stock)); }
+
+    @GetMapping("/stock/between/{minStock}/{maxStock}")
+    public ResponseEntity<ListMovieResponse> getMoviesByStockBetween(@PathVariable Integer minStock, @PathVariable Integer maxStock) { return ResponseEntity.ok(service.getByStockBetween(minStock, maxStock)); }
 
     @GetMapping("/by-value/{value}")
     public ResponseEntity<ListMovieResponse> getMoviesByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.getByValue(value)); }
 
-    @GetMapping("/{minYear}/{maxYear}")
-    public ResponseEntity<ListMovieResponse> getMoviesByBetweenYears(@PathVariable Integer minYear, @PathVariable Integer maxYear) { return ResponseEntity.ok(service.getByYearBetween(minYear, maxYear)); }
 
     
 }

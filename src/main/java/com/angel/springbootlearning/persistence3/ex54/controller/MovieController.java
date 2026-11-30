@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,10 +42,17 @@ public class MovieController {
         return ResponseEntity.ok(service.searchMovies(name, director, year, stock, value, minYear, maxYear, minValue, maxValue));
     }
 
-    @GetMapping
-    public ResponseEntity<MovieResponse> getMovieById(Long id) { return ResponseEntity.ok(service.getMovieById(id)); }
+    @GetMapping("/{id}")
+    public ResponseEntity<MovieResponse> getMovieById(@PathVariable Long id) { return ResponseEntity.ok(service.getMovieById(id)); }
 
-    
+    @GetMapping("by-name/{name}")
+    public ResponseEntity<ListMovieResponse> getMovieByName(@PathVariable String name) { return ResponseEntity.ok(service.getMovieByName(name)); }
 
+    @GetMapping("/by-director/{director}") 
+    public ResponseEntity<ListMovieResponse> getMoviesByDirector(@PathVariable String director) { return ResponseEntity.ok(service.getMoviesByDirector(director)); }
 
+    @GetMapping("{name}/{director")
+
+    @GetMapping("/by-year/{year}")
+    public ResponseEntity<ListMovieResponse> getMoviesByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.getByYear(year)); }
 }

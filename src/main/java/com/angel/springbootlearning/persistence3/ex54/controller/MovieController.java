@@ -62,4 +62,9 @@ public class MovieController {
 
     @GetMapping("/by-value/{value}")
     public ResponseEntity<ListMovieResponse> getMoviesByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.getByValue(value)); }
+
+    @GetMapping("/{minYear}/{maxYear}")
+    public ResponseEntity<ListMovieResponse> getMoviesByBetweenYears(@PathVariable Integer minYear, @PathVariable Integer maxYear) { return ResponseEntity.ok(service.getByYearBetween(minYear, maxYear)); }
+
+    
 }

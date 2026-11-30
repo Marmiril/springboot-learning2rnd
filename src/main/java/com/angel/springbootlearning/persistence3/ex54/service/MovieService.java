@@ -277,7 +277,20 @@ public class MovieService {
         );
     }
 
-    public MovieResponse deleteByName(String name, String director) {
+    public ListMovieResponse deleteByName(String name) {
+        validateFields(name, "name");
+        List<Movie> movies = repository.findByNameIgnoreCase(name.trim());
+        repository.deleteAll(movies);
+        List<MovieResponse> responses = movies.stream()
+            .map(movie -> new MovieResponse(
+                mapper.toResponse(movie),
+                    "Movies with name: " + name + " deleted successfully!"
+                ))
+            .toList();
+        return new ListMovieResponse(responses);
+    }
+
+    public MovieResponse deleteByNameAndDirector(String name, String director) {
         Movie movie = repository.findByNameIgnoreCaseAndDirectorIgnoreCase(name.trim(), director.trim()).orElseThrow(() -> new MovieNotFound(name));
         repository.delete(movie);
         return new MovieResponse(

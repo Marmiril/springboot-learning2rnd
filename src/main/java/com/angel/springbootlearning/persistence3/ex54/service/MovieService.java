@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.security.PublicKey;
 import java.time.LocalDate;
 import java.util.List;
+
+import org.apache.el.stream.Optional;
 import org.springframework.stereotype.Service;
 
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;
@@ -118,6 +120,17 @@ public class MovieService {
             ))
             .toList();
         return new ListMovieResponse(responses);
+    }
+
+    public MovieResponse getMovieByNameAndDirector(String name, String director) {
+        validateFields(name, "Name");
+        validateFields(director, "director");
+
+        Movie movie = repository.findByNameIgnoreCaseAndDirectorIgnoreCase(name.trim(), director.trim()).orElseThrow(() -> new MovieNotFound(name));
+        return new MovieResponse(
+            mapper.toResponse(movie),
+            "Movie found successfully!"
+        );
     }
 
     public ListMovieResponse getByYear(Integer year) {

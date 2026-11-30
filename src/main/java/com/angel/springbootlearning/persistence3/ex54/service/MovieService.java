@@ -264,12 +264,12 @@ public class MovieService {
         );
     }
 
-    public MovieResponse deleteByName(String name) {
-        Movie movie = repository.findByNameIgnoreCase(name).orElseThrow(() -> new MovieNotFound(name));
+    public MovieResponse deleteByName(String name, String director) {
+        Movie movie = repository.findByNameIgnoreCaseAndDirectorIgnoreCase(name.trim(), director.trim()).orElseThrow(() -> new MovieNotFound(name));
         repository.delete(movie);
         return new MovieResponse(
             mapper.toResponse(movie),
-            "Movie: " + movie.getName() + " deleted successfully!"
+            "Movie: " + movie.getName() + " - Director: " + movie.getDirector() + " deleted successfully!"
         );
     }
 

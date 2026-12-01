@@ -98,4 +98,7 @@ public class MovieController {
 
     @DeleteMapping("/year/between/{minYear}/{maxYear}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByYearBetween(@PathVariable Integer minYear, @PathVariable Integer maxYear) { return ResponseEntity.ok(service.deleteByYearRange(minYear, maxYear)); }
+
+    @DeleteMapping("/{stock}")
+    public ResponseEntity<ListMovieResponse> deleteMovieByStock(@PathVariable Integer stock) { return ResponseEntity.ok(service.deleteByStock(stock)); }
 }

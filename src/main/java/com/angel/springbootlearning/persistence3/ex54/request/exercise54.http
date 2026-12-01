@@ -1,0 +1,506 @@
+
+### Exercise 54 - Movie catalog API tests
+### Base URL: http://localhost:8080/app/ex54/movies
+### Requires REST Client for VS Code.
+### Run CREATE first, followed by READ, UPDATE, VALIDATION and DELETE.
+### H2 persists data: repeating CREATE may return 409 Conflict.
+### WARNING: Bulk DELETE operations may remove existing database records.
+
+@baseUrl = http://localhost:8080/app/ex54/movies
+@missingId = 99999999
+
+
+############################################################
+# 1. CREATE - Test data
+############################################################
+
+### 01 - Create first movie [201]
+# @name createTwinAlpha
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Twin",
+  "director": "Alpha Director",
+  "year": 2001,
+  "stock": 1,
+  "value": 11.00
+}
+
+### 02 - Same title, different director [201]
+# @name createTwinBeta
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Twin",
+  "director": "Beta Director",
+  "year": 2002,
+  "stock": 2,
+  "value": 12.00
+}
+
+### 03 - Create movie for searches [201]
+# @name createPair
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Pair",
+  "director": "Gamma Director",
+  "year": 2003,
+  "stock": 3,
+  "value": 13.00
+}
+
+### 04 - Create fixture for delete by name [201]
+# @name createNameDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 NameDelete",
+  "director": "Delta Director",
+  "year": 2004,
+  "stock": 4,
+  "value": 14.00
+}
+
+### 05 - Create fixture for delete by director [201]
+# @name createDirectorDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 DirectorDelete",
+  "director": "Epsilon Director",
+  "year": 2005,
+  "stock": 5,
+  "value": 15.00
+}
+
+### 06 - Create fixture for delete by year [201]
+# @name createYearDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 YearDelete",
+  "director": "Zeta Director",
+  "year": 2006,
+  "stock": 6,
+  "value": 16.00
+}
+
+### 07 - Create fixture for delete by year range [201]
+# @name createYearRangeDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 YearRangeDelete",
+  "director": "Eta Director",
+  "year": 2007,
+  "stock": 7,
+  "value": 17.00
+}
+
+### 08 - Create fixture for delete by stock [201]
+# @name createStockDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 StockDelete",
+  "director": "Theta Director",
+  "year": 2008,
+  "stock": 8,
+  "value": 18.00
+}
+
+### 09 - Create fixture for delete by stock range [201]
+# @name createStockRangeDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 StockRangeDelete",
+  "director": "Iota Director",
+  "year": 2009,
+  "stock": 9,
+  "value": 19.00
+}
+
+### 10 - Create fixture for delete by value [201]
+# @name createValueDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 ValueDelete",
+  "director": "Kappa Director",
+  "year": 2010,
+  "stock": 10,
+  "value": 20.00
+}
+
+### 11 - Create fixture for delete by value range [201]
+# @name createValueRangeDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 ValueRangeDelete",
+  "director": "Lambda Director",
+  "year": 2011,
+  "stock": 11,
+  "value": 21.00
+}
+
+### 12 - Create fixture for delete by ID [201]
+# @name createIdDelete
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 IdDelete",
+  "director": "Mu Director",
+  "year": 2012,
+  "stock": 12,
+  "value": 22.00
+}
+
+
+############################################################
+# 2. READ - GET requests
+############################################################
+
+### 13 - Get all movies [200]
+GET {{baseUrl}}
+
+### 14 - Get movie by ID [200]
+GET {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+
+### 15 - Movie ID not found [404]
+GET {{baseUrl}}/{{missingId}}
+
+### 16 - Get movies by title [200]
+GET {{baseUrl}}/by-name/Ex54%20Twin
+
+### 17 - Title not found [404]
+GET {{baseUrl}}/by-name/Ex54%20Nonexistent
+
+### 18 - Get movies by director [200]
+GET {{baseUrl}}/by-director/Gamma%20Director
+
+### 19 - Director not found [404]
+GET {{baseUrl}}/by-director/Nobody%20Director
+
+### 20 - Get movie by title and director [200]
+GET {{baseUrl}}/Ex54%20Twin/Beta%20Director
+
+### 21 - Title and director combination not found [404]
+GET {{baseUrl}}/Ex54%20Twin/Nobody%20Director
+
+### 22 - Get movies by year [200]
+GET {{baseUrl}}/by-year/2003
+
+### 23 - Get movies by year range [200]
+GET {{baseUrl}}/year/between/2001/2005
+
+### 24 - Get movies from a single year [200]
+GET {{baseUrl}}/year/between/2003/2003
+
+### 25 - Invalid year range [400]
+GET {{baseUrl}}/year/between/2010/2000
+
+### 26 - Get movies by stock [200]
+GET {{baseUrl}}/by-stock/3
+
+### 27 - Get movies by stock range [200]
+GET {{baseUrl}}/stock/between/3/7
+
+### 28 - Invalid stock range [400]
+GET {{baseUrl}}/stock/between/8/2
+
+### 29 - Get movies by value [200]
+GET {{baseUrl}}/by-value/13.00
+
+### 30 - Get movies by value range [200]
+GET {{baseUrl}}/value/between/13.00/17.00
+
+### 31 - Invalid value range [400]
+GET {{baseUrl}}/value/between/20.00/10.00
+
+### 32 - Search using multiple filters [200]
+GET {{baseUrl}}?name=Ex54%20Pair&director=Gamma%20Director&year=2003&stock=3&value=13.00
+
+### 33 - Search using year and value ranges [200]
+GET {{baseUrl}}?minYear=2001&maxYear=2005&minValue=11.00&maxValue=15.00
+
+### 34 - Search using director and ranges [200]
+GET {{baseUrl}}?director=Gamma%20Director&minYear=2000&maxYear=2010&minValue=10&maxValue=15
+
+### 35 - Search without matches [200, empty list]
+GET {{baseUrl}}?name=Ex54%20No%20Match
+
+### 36 - Invalid search: blank name [400]
+GET {{baseUrl}}?name=%20
+
+### 37 - Invalid search: negative stock [400]
+GET {{baseUrl}}?stock=-3
+
+### 38 - Invalid search: reversed year range [400]
+GET {{baseUrl}}?minYear=2020&maxYear=2000
+
+### 39 - Invalid search: reversed value range [400]
+GET {{baseUrl}}?minValue=50&maxValue=10
+
+### 40 - Invalid path variable type [400]
+GET {{baseUrl}}/by-year/not-a-number
+
+
+############################################################
+# 3. UPDATE - PUT and PATCH
+############################################################
+
+### 41 - Update stock and value [200]
+PUT {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "stock": 31,
+  "value": 31.50
+}
+
+### 42 - Verify PUT result [200]
+GET {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+
+### 43 - PATCH stock only [200]
+PATCH {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "stock": 32
+}
+
+### 44 - PATCH value only [200]
+PATCH {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "value": 32.50
+}
+
+### 45 - Verify PATCH result [200]
+GET {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+
+### 46 - PUT nonexistent movie [404]
+PUT {{baseUrl}}/{{missingId}}
+Content-Type: application/json
+
+{
+  "stock": 1,
+  "value": 5.00
+}
+
+### 47 - PATCH nonexistent movie [404]
+PATCH {{baseUrl}}/{{missingId}}
+Content-Type: application/json
+
+{
+  "stock": 1
+}
+
+### 48 - PUT with missing value [400]
+PUT {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "stock": 15
+}
+
+### 49 - PUT with negative stock [400]
+PUT {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "stock": -1,
+  "value": 30.00
+}
+
+### 50 - PATCH without fields [400]
+PATCH {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{}
+
+### 51 - PATCH with negative value [400]
+PATCH {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+Content-Type: application/json
+
+{
+  "value": -1
+}
+
+
+############################################################
+# 4. VALIDATION - POST errors
+############################################################
+
+### 52 - Duplicate name and director [409]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Twin",
+  "director": "Alpha Director",
+  "year": 2020,
+  "stock": 9,
+  "value": 99.00
+}
+
+### 53 - Missing title [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "director": "New Director",
+  "year": 2000,
+  "stock": 1,
+  "value": 1.00
+}
+
+### 54 - Blank director [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Blank Director",
+  "director": "   ",
+  "year": 2000,
+  "stock": 1,
+  "value": 1.00
+}
+
+### 55 - Invalid year [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Invalid Year",
+  "director": "New Director",
+  "year": 1800,
+  "stock": 1,
+  "value": 1.00
+}
+
+### 56 - Negative stock [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Negative Stock",
+  "director": "New Director",
+  "year": 2000,
+  "stock": -1,
+  "value": 1.00
+}
+
+### 57 - Negative value [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Negative Value",
+  "director": "New Director",
+  "year": 2000,
+  "stock": 1,
+  "value": -1.00
+}
+
+### 58 - Empty JSON [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{}
+
+### 59 - Malformed JSON [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{"name": "broken", "director": }
+
+### 60 - Incorrect JSON type [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Ex54 Wrong Type",
+  "director": "New Director",
+  "year": "not-a-year",
+  "stock": 1,
+  "value": 1.00
+}
+
+
+############################################################
+# 5. DELETE - Destructive tests (RUN LAST)
+############################################################
+
+### 61 - Delete movie by title and director [200]
+DELETE {{baseUrl}}/Ex54%20Twin/Alpha%20Director
+
+### 62 - Verify deleted movie [404]
+GET {{baseUrl}}/{{createTwinAlpha.response.body.$.movie.id}}
+
+### 63 - Verify same title, different director remains [200]
+GET {{baseUrl}}/Ex54%20Twin/Beta%20Director
+
+### 64 - Delete movie by ID [200]
+DELETE {{baseUrl}}/by-id/{{createIdDelete.response.body.$.movie.id}}
+
+### 65 - Delete nonexistent movie by ID [404]
+DELETE {{baseUrl}}/by-id/{{missingId}}
+
+### 66 - Delete movies by title [200]
+DELETE {{baseUrl}}/by-name/Ex54%20NameDelete
+
+### 67 - Delete movies by director [200]
+DELETE {{baseUrl}}/by-director/Epsilon%20Director
+
+### 68 - Delete movies by year [200]
+DELETE {{baseUrl}}/by-year/2006
+
+### 69 - Delete movies by year range [200]
+DELETE {{baseUrl}}/year/between/2007/2007
+
+### 70 - Delete movies by stock [200]
+DELETE {{baseUrl}}/by-stock/8
+
+### 71 - Delete movies by stock range [200]
+DELETE {{baseUrl}}/stock/between/9/9
+
+### 72 - Delete movies by value [200]
+DELETE {{baseUrl}}/by-value/20.00
+
+### 73 - Delete movies by value range [200]
+DELETE {{baseUrl}}/value/between/21.00/21.00
+
+### 74 - Verify deleted title [404]
+GET {{baseUrl}}/by-name/Ex54%20NameDelete
+
+### 75 - Verify deleted movie ID [404]
+GET {{baseUrl}}/{{createIdDelete.response.body.$.movie.id}}
+
+### 76 - Invalid delete year range [400]
+DELETE {{baseUrl}}/year/between/2015/2000
+
+### 77 - Invalid delete stock range [400]
+DELETE {{baseUrl}}/stock/between/15/5
+
+### 78 - Delete nonexistent director [200, empty list]
+DELETE {{baseUrl}}/by-director/Ex54%20Unknown%20Director
+
+### 79 - Final movie list [200]
+GET {{baseUrl}}

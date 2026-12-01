@@ -2431,3 +2431,46 @@ GET, POST, PUT, PATCH, DELETE
 
 **Status:**
 DONUT
+
+
+## Exercise 54 - Movie Catalog with Spring Data JPA
+
+**Purpose:**
+Build a REST API to manage a movie catalog using Spring Boot, Spring Data JPA and an H2 database. Implement CRUD operations, custom searches, range queries and data validation.
+
+**URL:**
+http://localhost:8080/app/ex54/movies
+
+**HTTP methods:**
+GET, POST, PUT, PATCH, DELETE
+
+**Main concepts:**
+
+* JPA entities and database persistence with H2.
+* JpaRepository and derived query methods.
+* CRUD operations and bulk deletions.
+* Optional, Stream API and DTO mapping.
+* Queries by multiple fields and ranges.
+* Request validation and custom exceptions.
+* Global exception handling with RestControllerAdvice.
+* REST controllers and HTTP status codes.
+
+**Files:**
+`src/main/java/com/angel/springbootlearning/persistence3/ex54/`
+
+**Request file:**
+`requests/exercise54.http`
+
+**Tested cases:**
+
+* Successful movie creation, retrieval, update and deletion.
+* Duplicate movie returns HTTP 409 Conflict.
+* Missing movie returns HTTP 404 Not Found.
+* Invalid data returns HTTP 400 Bad Request.
+* Searches by name, director, year, stock and value.
+* Range queries and combined filters.
+* PUT and PATCH operations.
+* Individual and bulk deletions.
+
+**Status:**
+Done

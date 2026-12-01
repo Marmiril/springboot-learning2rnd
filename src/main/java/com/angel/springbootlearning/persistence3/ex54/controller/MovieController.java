@@ -86,7 +86,7 @@ public class MovieController {
     public ResponseEntity<MovieResponse> patchMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.patchMovie(id, request)); }
 
     @DeleteMapping("/by-id/{id}")
-    public Response
+    public ResponseEntity<MovieResponse> deleteMovieById(@PathVariable Long id) { return ResponseEntity.ok(service.deleteById(id)); }
 
     @DeleteMapping("/by-name/{name}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByName(@PathVariable String name) { return ResponseEntity.ok(service.deleteByName(name)); }

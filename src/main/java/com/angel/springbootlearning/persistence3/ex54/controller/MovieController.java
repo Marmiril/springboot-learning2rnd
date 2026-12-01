@@ -2,7 +2,7 @@ package com.angel.springbootlearning.persistence3.ex54.controller;
 
 import java.math.BigDecimal;
 
-import org.apache.catalina.connector.Response;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,13 +14,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestClient.ResponseSpec;
+
 
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieRequest;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieResponse;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieUpdate;
-import com.angel.springbootlearning.persistence3.ex54.mapper.MovieMapper;
 import com.angel.springbootlearning.persistence3.ex54.service.MovieService;
 
 @RestController 
@@ -77,7 +76,7 @@ public class MovieController {
     public ResponseEntity<ListMovieResponse> getMoviesByValueBetween(@PathVariable BigDecimal minValue, @PathVariable BigDecimal maxValue) { return ResponseEntity.ok(service.getByValueBetween(minValue, maxValue)); }
 
     @PostMapping
-    public ResponseEntity<MovieResponse> createMovie(@RequestBody MovieRequest request) { return ResponseEntity.ok(service.createMovie(request)); }
+    public ResponseEntity<MovieResponse> createMovie(@RequestBody MovieRequest request) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createMovie(request)); }
 
     @PutMapping("/{id}")
     public ResponseEntity<MovieResponse> updateMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.updateMovie(id, request)); }

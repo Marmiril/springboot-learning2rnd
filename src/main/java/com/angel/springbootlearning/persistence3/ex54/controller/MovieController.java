@@ -2,6 +2,7 @@ package com.angel.springbootlearning.persistence3.ex54.controller;
 
 import java.math.BigDecimal;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -104,5 +105,8 @@ public class MovieController {
 
     @DeleteMapping("/stock/between/{minStock}/{maxStock}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByStockBetween (@PathVariable Integer minStock, @PathVariable Integer maxStock) { return ResponseEntity.ok(service.deleteByStockRange(minStock, maxStock));}
+
+    @DeleteMapping("/{value}")
+    public ResponseEntity<ListMovieResponse> deleteByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.deleteByValue(value)); }
 }
 

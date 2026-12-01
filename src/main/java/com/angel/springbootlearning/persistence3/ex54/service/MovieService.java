@@ -354,7 +354,19 @@ public class MovieService {
 
     public ListMovieResponse deleteByStockRange (Integer minStock, Integer maxStock) {
             validateFields(minStock, "stock");
-            validateFields(maxStock, "stock")
+            validateFields(maxStock, "stock");
+            if (minStock > maxStock) { throw new InvalidMovie("Min stock cannot be higher than max"); }
+
+            List<Movie> movies = repository.findByStockBetween(minStock, maxStock);
+            repository.deleteAll(movies);
+            List<MovieResponse> responses = movies.stream()
+                .map(movie -> new MovieResponse(
+                    mapper.toResponse(movie),
+                    "Movie deleted successfully"
+                ))
+                .toList();
+            return new ListMovieResponse(responses);
+            
     }
 
 

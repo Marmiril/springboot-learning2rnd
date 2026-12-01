@@ -85,31 +85,34 @@ public class MovieController {
     @PatchMapping("/{id}")
     public ResponseEntity<MovieResponse> patchMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.patchMovie(id, request)); }
 
-    @DeleteMapping("/{name}")
+    @DeleteMapping("/by-id/{id}")
+    public Response
+
+    @DeleteMapping("/by-name/{name}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByName(@PathVariable String name) { return ResponseEntity.ok(service.deleteByName(name)); }
 
     @DeleteMapping("/{name}/{director}")
     public ResponseEntity<MovieResponse> deleteMovieByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.deleteByNameAndDirector(name, director)); }
 
-    @DeleteMapping("/{director}")
+    @DeleteMapping("/by-director/{director}")
     public ResponseEntity<ListMovieResponse> deleteMovieByDirector(@PathVariable String director) { return ResponseEntity.ok(service.deleteByDirector(director)); }
 
-    @DeleteMapping("/{year}")
+    @DeleteMapping("/by-year/{year}")
     public ResponseEntity<ListMovieResponse> deleteMovieByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.deleteByYear(year)); }
 
     @DeleteMapping("/year/between/{minYear}/{maxYear}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByYearBetween(@PathVariable Integer minYear, @PathVariable Integer maxYear) { return ResponseEntity.ok(service.deleteByYearRange(minYear, maxYear)); }
 
-    @DeleteMapping("/{stock}")
+    @DeleteMapping("/by-stock/{stock}")
     public ResponseEntity<ListMovieResponse> deleteMovieByStock(@PathVariable Integer stock) { return ResponseEntity.ok(service.deleteByStock(stock)); }
 
     @DeleteMapping("/stock/between/{minStock}/{maxStock}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByStockBetween (@PathVariable Integer minStock, @PathVariable Integer maxStock) { return ResponseEntity.ok(service.deleteByStockRange(minStock, maxStock));}
 
-    @DeleteMapping("/{value}")
+    @DeleteMapping("/by-value/{value}")
     public ResponseEntity<ListMovieResponse> deleteMovieByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.deleteByValue(value)); }
 
-    @DeleteMapping("/value/between/{minValue}{maxValue}")
+    @DeleteMapping("/value/between/{minValue}/{maxValue}")
     public ResponseEntity<ListMovieResponse> deleteMoviesByValueRange(@PathVariable BigDecimal minValue, @PathVariable BigDecimal maxValue) { return ResponseEntity.ok(service.deleteByValueRange(minValue, maxValue)); }
 }
 

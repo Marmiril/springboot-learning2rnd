@@ -88,9 +88,11 @@ public class MovieController {
     public ResponseEntity<ListMovieResponse> deleteMoviesByName(@PathVariable String name) { return ResponseEntity.ok(service.deleteByName(name)); }
 
     @DeleteMapping("/{name}/{director}")
-    public ResponseEntity<MovieResponse> deleteByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.deleteByNameAndDirector(name, director)); }
+    public ResponseEntity<MovieResponse> deleteMovieByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.deleteByNameAndDirector(name, director)); }
 
     @DeleteMapping("/{director}")
-    public ResponseEntity<ListMovieResponse> deleteByDirector(@PathVariable String director) { return ResponseEntity.ok(service.deleteByDirector(director)); }
+    public ResponseEntity<ListMovieResponse> deleteMovieByDirector(@PathVariable String director) { return ResponseEntity.ok(service.deleteByDirector(director)); }
 
+    @DeleteMapping("/{year}")
+    public ResponseEntity<ListMovieResponse> deleteMovieByYear(@PathVariable Integer year) { return ResponseEntity.ok(service.deleteByYear(year)); }
 }

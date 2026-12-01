@@ -352,6 +352,12 @@ public class MovieService {
         return new ListMovieResponse(responses);
     }
 
+    public ListMovieResponse deleteByStockRange (Integer minStock, Integer maxStock) {
+            validateFields(minStock, "stock");
+            validateFields(maxStock, "stock")
+    }
+
+
     public ListMovieResponse deleteByValue(BigDecimal value) {
         List<Movie> movies = repository.findByValue(value);
         repository.deleteAll(movies);

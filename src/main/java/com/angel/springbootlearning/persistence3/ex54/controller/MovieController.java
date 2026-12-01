@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient.ResponseSpec;
 
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;
 import com.angel.springbootlearning.persistence3.ex54.dto.MovieRequest;
@@ -89,5 +90,7 @@ public class MovieController {
     @DeleteMapping("/{name}/{director}")
     public ResponseEntity<MovieResponse> deleteByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.deleteByNameAndDirector(name, director)); }
 
+    @DeleteMapping("/{director}")
+    public ResponseEntity<ListMovieResponse> deleteByDirector(@PathVariable String director) { return ResponseEntity.ok(service.deleteByDirector(director)); }
 
 }

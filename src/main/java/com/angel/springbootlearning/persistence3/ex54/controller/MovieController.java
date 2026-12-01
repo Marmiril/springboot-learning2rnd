@@ -107,6 +107,10 @@ public class MovieController {
     public ResponseEntity<ListMovieResponse> deleteMoviesByStockBetween (@PathVariable Integer minStock, @PathVariable Integer maxStock) { return ResponseEntity.ok(service.deleteByStockRange(minStock, maxStock));}
 
     @DeleteMapping("/{value}")
-    public ResponseEntity<ListMovieResponse> deleteByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.deleteByValue(value)); }
+    public ResponseEntity<ListMovieResponse> deleteMovieByValue(@PathVariable BigDecimal value) { return ResponseEntity.ok(service.deleteByValue(value)); }
+
+    @DeleteMapping("/value/between/{minValue}{maxValue}")
+    public ResponseEntity<ListMovieResponse> deleteMoviesByValueRange(@PathVariable BigDecimal minValue, @PathVariable BigDecimal maxValue) { return ResponseEntity.ok(service.deleteByValueRange(minValue, maxValue)); }
 }
+
 

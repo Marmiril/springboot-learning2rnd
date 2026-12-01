@@ -3,6 +3,7 @@ package com.angel.springbootlearning.persistence3.ex54.controller;
 import java.math.BigDecimal;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,13 +25,8 @@ import com.angel.springbootlearning.persistence3.ex54.service.MovieService;
 @RequestMapping("/app/ex54/movies") 
 public class MovieController {
 
-    private final MovieService service;
-    private final MovieMapper mapper;
-    
-    public MovieController(MovieService service, MovieMapper mapper) {
-        this.service = service;
-        this.mapper = mapper;
-    }
+    private final MovieService service;    
+    public MovieController(MovieService service) { this.service = service; }
     
     // Get all movies
     @GetMapping 
@@ -86,4 +82,12 @@ public class MovieController {
     
     @PatchMapping("/{id}")
     public ResponseEntity<MovieResponse> patchMovie(@PathVariable Long id, @RequestBody MovieUpdate request) { return ResponseEntity.ok(service.patchMovie(id, request)); }
+
+    @DeleteMapping("/{name}")
+    public ResponseEntity<ListMovieResponse> deleteMoviesByName(@PathVariable String name) { return ResponseEntity.ok(service.deleteByName(name)); }
+
+    @DeleteMapping("/{name}/{director}")
+    public ResponseEntity<MovieResponse> deleteByNameAndDirector(@PathVariable String name, @PathVariable String director) { return ResponseEntity.ok(service.deleteByNameAndDirector(name, director)); }
+
+
 }

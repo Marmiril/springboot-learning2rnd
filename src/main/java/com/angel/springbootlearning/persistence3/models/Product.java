@@ -6,7 +6,7 @@
  * URLs: http://localhost:8080/app/ex55/products (planned).
  */
  
-package com.angel.springbootlearning.persistence3.ex55.models;
+package com.angel.springbootlearning.persistence3.models;
 
 import java.math.BigDecimal;
 
@@ -58,10 +58,10 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public Integer getStock() { return stock; }
 
-    public void setName() { this.name = name; }
-    public void setCategory() { this.category = category; }
-    public void setSku() { this.sku = sku; }
-    public void setPrice() { this.price = price; }
-    public void setStock() { this.stock = stock; }
+    public void setName(String name) { this.name = name; }
+    public void setCategory(String category) { this.category = category; }
+    public void setSku(String sku) { this.sku = sku; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public void setStock(Integer stock) { this.stock = stock; }
 
 }

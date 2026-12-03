@@ -9,10 +9,10 @@ package com.angel.springbootlearning.persistence4.models;
 public enum Category {
     COMPUTERS,
     COMPONENTS,
-    PERIPHERIALS,
+    PERIPHERALS,
     STORAGE,
     NETWORKING,
     SOFTWARE,
-    ACCESORIES,
+    ACCESSORIES,
     OTHER
 }

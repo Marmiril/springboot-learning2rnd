@@ -46,7 +46,7 @@ public class Product {
     // Required by JPA to instantiate the entity.
     protected Product() {}
 
-    public Product(String name, String sku, String category, BigDecimal price, Integer stock) {
+    public Product(String name, String sku, Category category, BigDecimal price, Integer stock) {
         this.name = name;
         this.sku = sku;
         this.category = category;
@@ -56,13 +56,13 @@ public class Product {
 
     public Long getId() { return id; }
     public String getName() { return name; }
-    public String getCategory() { return category; }
+    public Category getCategory() { return category; }
     public String getSku() { return sku; }
     public BigDecimal getPrice() { return price; }
     public Integer getStock() { return stock; }
 
     public void setName(String name) { this.name = name; }
-    public void setCategory(String category) { this.category = category; }
+    public void setCategory(Category category) { this.category = category; }
     public void setSku(String sku) { this.sku = sku; }
     public void setPrice(BigDecimal price) { this.price = price; }
     public void setStock(Integer stock) { this.stock = stock; }

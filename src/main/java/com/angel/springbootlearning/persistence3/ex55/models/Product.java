@@ -58,4 +58,10 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public Integer getStock() { return stock; }
 
+    public void setName() { this.name = name; }
+    public void setCategory() { this.category = category; }
+    public void setSku() { this.sku = sku; }
+    public void setPrice() { this.price = price; }
+    public void setStock() { this.stock = stock; }
+
 }

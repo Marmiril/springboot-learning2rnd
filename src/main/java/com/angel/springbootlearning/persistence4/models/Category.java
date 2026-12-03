@@ -1,0 +1,18 @@
+/*
+ * Exercise 55 - Advanced Product Inventory Management
+ * Purpose: Define the supported product categories.
+ * URLs: None.
+ */
+
+package com.angel.springbootlearning.persistence4.models;
+
+public enum Category {
+    COMPUTERS,
+    COMPONENTS,
+    PERIPHERIALS,
+    STORAGE,
+    NETWORKING,
+    SOFTWARE,
+    ACCESORIES,
+    OTHER
+}

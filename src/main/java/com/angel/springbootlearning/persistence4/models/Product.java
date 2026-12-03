@@ -6,12 +6,14 @@
  * URLs: http://localhost:8080/app/ex55/products (planned).
  */
  
-package com.angel.springbootlearning.persistence3.models;
+package com.angel.springbootlearning.persistence4.models;
 
 import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -31,8 +33,9 @@ public class Product {
     @Column(nullable=false, unique=true)
     private String sku;  // Stock Keeping Unit - Porduct unique code
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable=false)
-    private String category;
+    private Category category;
 
     @Column(nullable=false, precision=12, scale=2)
     private BigDecimal price;

@@ -18,7 +18,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Table 
-@Entity(name="product")
+@Entity(name="product55")
 public class Product {
 
     @Id 
@@ -29,9 +29,9 @@ public class Product {
     private String name;
 
     @Column(nullable=false, unique=true)
-    private String sku;  // Porduct unique code
+    private String sku;  // Stock Keeping Unit - Porduct unique code
 
-    @Column(nullable=false);
+    @Column(nullable=false)
     private String category;
 
     @Column(nullable=false, precision=12, scale=2)

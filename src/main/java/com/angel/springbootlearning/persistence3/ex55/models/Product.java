@@ -51,4 +51,11 @@ public class Product {
         this.stock = stock;
     }
 
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getCategory() { return category; }
+    public String getSku() { return sku; }
+    public BigDecimal getPrice() { return price; }
+    public Integer getStock() { return stock; }
+
 }

@@ -40,7 +40,15 @@ public class Product {
     @Column(nullable=false)
     private Integer stock;
 
-     // Required by JPA to instantiate the entity.
-     
+    // Required by JPA to instantiate the entity.
+    protected Product() {}
+
+    public Product(String name, String sku, String category, BigDecimal price, Integer stock) {
+        this.name = name;
+        this.sku = sku;
+        this.category = category;
+        this.price = price;
+        this.stock = stock;
+    }
 
 }

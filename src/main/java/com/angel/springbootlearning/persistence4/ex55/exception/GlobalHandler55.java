@@ -20,6 +20,10 @@ public class GlobalHandler55 {
         return buildError(HttpStatus.NOT_FOUND, exception.getMessage());
     }
     
+    @ExceptionHandler(DuplicateProduct.class)
+    public ResponseEntity<ProductErrorResponse> handleDuplicateProduct(DuplicateProduct exception) {
+        return buildError(HttpStatus.CONFLICT, exception.getMessage());
+    }
 
     private ResponseEntity<ProductErrorResponse> buildError(HttpStatus status, String message) {
         ProductErrorResponse response = new ProductErrorResponse(status.value(), message);

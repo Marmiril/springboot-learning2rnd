@@ -8,6 +8,7 @@ package com.angel.springbootlearning.persistence4.ex55.mapper;
 
 import org.springframework.stereotype.Component;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductDataResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.models.Product;
 
@@ -21,6 +22,17 @@ public class ProductMapper {
             request.category(),
             request.price(),
             request.stock()
+        );
+    }
+
+    public ProductDataResponse toResponse(Product product) {
+        return new ProductDataResponse(
+            product.getId(),
+            product.getName(),
+            product.getSku(),
+            product.getCategory(),
+            product.getPrice(),
+            product.getStock()
         );
     }
 

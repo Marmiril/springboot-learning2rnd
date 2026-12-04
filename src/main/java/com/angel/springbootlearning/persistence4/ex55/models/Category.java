@@ -4,7 +4,7 @@
  * URLs: None.
  */
 
-package com.angel.springbootlearning.persistence4.models;
+package com.angel.springbootlearning.persistence4.ex55.models;
 
 public enum Category {
     COMPUTERS,

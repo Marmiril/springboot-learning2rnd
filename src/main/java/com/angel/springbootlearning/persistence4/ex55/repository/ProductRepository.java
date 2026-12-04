@@ -4,12 +4,19 @@
  * URLs: None.
  */
 
-package com.angel.springbootlearning.persistence4.repository;
+package com.angel.springbootlearning.persistence4.ex55.repository;
+
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-import com.angel.springbootlearning.persistence.ex52.model.Product;
+import com.angel.springbootlearning.persistence4.ex55.models.Product;
+
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    
+    // Retrieve products whose stock is below the specified threshold.
+    @Query("SELECT p FROM product55 p WHERE p.stock < :threshold")
+    List<Product> findLowStockProducts(@Param("threshold") Integer threshold);
 }

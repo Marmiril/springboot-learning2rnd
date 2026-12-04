@@ -6,7 +6,7 @@
  * URLs: http://localhost:8080/app/ex55/products (planned).
  */
  
-package com.angel.springbootlearning.persistence4.models;
+package com.angel.springbootlearning.persistence4.ex55.models;
 
 import java.math.BigDecimal;
 

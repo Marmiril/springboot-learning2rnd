@@ -14,6 +14,11 @@ public class GlobalHandler55 {
     public ResponseEntity<ProductErrorResponse> handleInvalidProduct(InvalidProduct exception) {
         return buildError(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
+
+    @ExceptionHandler(ProductNotFound.class)
+    public ResponseEntity<ProductErrorResponse> handleProductNotFound(ProductNotFound exception) {
+        return buildError(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
     
 
     private ResponseEntity<ProductErrorResponse> buildError(HttpStatus status, String message) {

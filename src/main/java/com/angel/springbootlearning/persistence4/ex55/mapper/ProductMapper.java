@@ -1,0 +1,28 @@
+/*
+ * Exercise 55 - Advanced Product Inventory Management
+ * Purpose: Convert product entities and DTOs.
+ * URLs: None.
+ */
+
+package com.angel.springbootlearning.persistence4.ex55.mapper;
+
+import org.springframework.stereotype.Component;
+
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
+import com.angel.springbootlearning.persistence4.ex55.models.Product;
+
+@Component 
+public class ProductMapper {
+    
+    public Product toModel(ProductRequest request) {
+        return new Product(
+            request.name().trim(),
+            request.sku().trim(),
+            request.category(),
+            request.price(),
+            request.stock()
+        );
+    }
+
+
+}

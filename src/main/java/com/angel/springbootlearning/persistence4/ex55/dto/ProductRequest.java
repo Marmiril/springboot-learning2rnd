@@ -16,4 +16,4 @@ public record ProductRequest (
     Category category,
     BigDecimal price,
     Integer stock 
-) {}
+) implements ProductFields {}

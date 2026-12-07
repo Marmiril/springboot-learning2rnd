@@ -125,6 +125,17 @@ public class ProductService {
         );
     }
 
+    public ProductResponse deleteProductById(Long id) {
+        Product product = getById(id);
+
+        repository.delete(product);
+
+        return new ProductResponse(
+            mapper.toResponse(product),
+            "Product with id: " + id + " deleted successfully!"
+        );
+    }
+
     ////////////// PRIVATE METHODS //////////////
     
     private void validateFields(Object value, String field) {

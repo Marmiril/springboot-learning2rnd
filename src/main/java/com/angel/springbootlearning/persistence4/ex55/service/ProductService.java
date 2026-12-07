@@ -17,6 +17,7 @@ import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.exception.DuplicateProduct;
 import com.angel.springbootlearning.persistence4.ex55.exception.InvalidProduct;
+import com.angel.springbootlearning.persistence4.ex55.exception.ProductNotFound;
 import com.angel.springbootlearning.persistence4.ex55.mapper.ProductMapper;
 import com.angel.springbootlearning.persistence4.ex55.models.Category;
 import com.angel.springbootlearning.persistence4.ex55.models.Product;
@@ -58,6 +59,7 @@ public class ProductService {
     }
 
 
+
     ////////////// PRIVATE METHODS //////////////
     
     private void validateFields(Object value, String field) {
@@ -81,4 +83,7 @@ public class ProductService {
         validateFields(request.stock(), "stock");
 
     }
+
+    private Product getById(Long id) { return repository.findById(id).orElseThrow(() -> new ProductNotFound(id)); }
+
 }

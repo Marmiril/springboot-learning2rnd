@@ -36,5 +36,8 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id) { return ResponseEntity.ok(service.getProductById(id)); }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.updateProduct(id, request)); }
     
 }

@@ -19,4 +19,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Retrieve products whose stock is below the specified threshold.
     @Query("SELECT p FROM product55 p WHERE p.stock < :threshold")
     List<Product> findLowStockProducts(@Param("threshold") Integer threshold);
+
+    boolean existsBySkuIgnoreCase(String sku);
 }

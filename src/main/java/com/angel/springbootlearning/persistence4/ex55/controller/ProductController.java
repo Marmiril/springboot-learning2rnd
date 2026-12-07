@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.service.ProductService;
@@ -27,5 +28,8 @@ public class ProductController {
 
     @PostMapping 
     public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest request) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createProduct(request)); }
+
+    @GetMapping
+    public ResponseEntity<ListProductResponse> getAllProducts() { return ResponseEntity.ok(service.getAllProducts());}
     
 }

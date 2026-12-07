@@ -38,7 +38,7 @@ public class ProductService {
         validateRequest(request);
         
        // String sku = request.sku().trim().toUpperCase(Locale.ROOT);
-        if (repository.existsBySkuIgnoreCase(request.sku())) { throw new DuplicateProduct("Product SKU already exists!"); }
+        if (repository.existsBySkuIgnoreCase(request.sku().trim())) { throw new DuplicateProduct("Product SKU already exists!"); }
 
         Product product = mapper.toModel(request);
 
@@ -83,7 +83,47 @@ public class ProductService {
         return new ProductResponse(mapper.toResponse(updatedProduct), "Product updated successfully!");
     }
 
+    public ProductResponse patchProduct(Long id, ProductRequest request) {
+        Product product = getById(id);
 
+        if (request == null || (
+            request.name() == null &&
+            request.sku() == null &&
+            request.category() == null &&
+            request.price() == null &&
+            request.stock() == null
+        )) { throw new InvalidProduct("At least one field is required!"); }
+
+        if (request.name() != null) { 
+            validateFields(request.name(), "name");
+            product.setName(request.name().trim());
+        }
+        if (request.sku() != null) {
+            validateFields(request.sku(), "sku");
+            String sku = request.sku().trim().toUpperCase(Locale.ROOT);
+            if (repository.existsBySkuIgnoreCaseAndIdNot(sku, id)) { throw new DuplicateProduct("Product SKU already exists!"); }
+            product.setSku(sku);
+        }
+        if (request.category() != null) {
+            validateFields(request.category(), "category");
+            product.setCategory(request.category());
+        }
+        if (request.price() != null) {
+            validateFields(request.price(), "price");
+            product.setPrice(request.price());
+        }
+        if (request.stock() != null) {
+            validateFields(request.stock(), "stock");
+            product.setStock(request.stock());
+        }
+
+        Product updatedProduct = repository.save(product);
+
+        return new ProductResponse(
+            mapper.toResponse(updatedProduct),
+            "Product updated successfully!"
+        );
+    }
 
     ////////////// PRIVATE METHODS //////////////
     

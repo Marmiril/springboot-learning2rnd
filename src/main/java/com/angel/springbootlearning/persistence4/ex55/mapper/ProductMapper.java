@@ -6,6 +6,8 @@
 
 package com.angel.springbootlearning.persistence4.ex55.mapper;
 
+import java.util.Locale;
+
 import org.springframework.stereotype.Component;
 
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductDataResponse;
@@ -18,7 +20,7 @@ public class ProductMapper {
     public Product toModel(ProductRequest request) {
         return new Product(
             request.name().trim(),
-            request.sku().trim(),
+            request.sku().trim().toUpperCase(Locale.ROOT),
             request.category(),
             request.price(),
             request.stock()

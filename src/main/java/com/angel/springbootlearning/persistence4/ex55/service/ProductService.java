@@ -34,13 +34,13 @@ public class ProductService {
     public ProductResponse createProduct(ProductRequest request) {
         validateRequest(request);
         
-        String sku = request.sku().trim().toUpperCase(Locale.ROOT);
+       // String sku = request.sku().trim().toUpperCase(Locale.ROOT);
         if (repository.existsBySkuIgnoreCase(sku)) { throw new DuplicateProduct("Product SKU already exists!"); }
 
         Product product = mapper.toModel(request);
 
         // Normalize the SKU before persisting the entity
-        product.setSku(sku);
+       // product.setSku(sku);
 
         Product savedProduct = repository.save(product);
 

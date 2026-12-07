@@ -58,7 +58,7 @@ public class ProductService {
         return new ListProductResponse(products);
     }
 
-    public ProductResponse getProductById(long id) {
+    public ProductResponse getProductById(Long id) {
         Product product = getById(id);
         return new ProductResponse(mapper.toResponse(product), "Product found successfully!");
     }

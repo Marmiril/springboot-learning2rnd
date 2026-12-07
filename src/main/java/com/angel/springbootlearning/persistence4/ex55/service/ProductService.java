@@ -63,6 +63,26 @@ public class ProductService {
         return new ProductResponse(mapper.toResponse(product), "Product found successfully!");
     }
 
+    public ProductResponse updateProduct(Long id, ProductRequest request) {
+        validateRequest(request);
+        Product product = getById(id);
+
+        String sku = request.sku().trim().toUpperCase(Locale.ROOT);
+
+        // Check for duplicate SKUs excluding the current product
+        if (repository.existsBySkuIgnoreCaseAndIdNot(sku, id)) { throw new DuplicateProduct("Product SKU already exists!"); }
+
+        product.setName(request.name().trim());
+        product.setSku(sku);
+        product.setCategory(request.category());
+        product.setPrice(request.price());
+        product.setStock(request.stock());
+
+        Product updatedProduct = repository.save(product);
+
+        return new ProductResponse(mapper.toResponse(updatedProduct), "Product updated successfully!");
+    }
+
 
 
     ////////////// PRIVATE METHODS //////////////

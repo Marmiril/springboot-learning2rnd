@@ -7,13 +7,17 @@
 package com.angel.springbootlearning.persistence4.ex55.service;
 
 import java.math.BigDecimal;
+import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
+import com.angel.springbootlearning.persistence4.ex55.exception.DuplicateProduct;
 import com.angel.springbootlearning.persistence4.ex55.exception.InvalidProduct;
 import com.angel.springbootlearning.persistence4.ex55.mapper.ProductMapper;
 import com.angel.springbootlearning.persistence4.ex55.models.Category;
+import com.angel.springbootlearning.persistence4.ex55.models.Product;
 import com.angel.springbootlearning.persistence4.ex55.repository.ProductRepository;
 
 @Service 
@@ -26,6 +30,26 @@ public class ProductService {
         this.repository = repository;
         this.mapper = mapper;
     }
+
+    public ProductResponse createProduct(ProductRequest request) {
+        validateRequest(request);
+        
+        String sku = request.sku().trim().toUpperCase(Locale.ROOT);
+        if (repository.existsBySkuIgnoreCase(sku)) { throw new DuplicateProduct("Product SKU already exists!"); }
+
+        Product product = mapper.toModel(request);
+
+        // Normalize the SKU before persisting the entity
+        product.setSku(sku);
+
+        Product savedProduct = repository.save(product);
+
+        return new ProductResponse(
+            mapper.toResponse(savedProduct),
+            "Product created successfully!"
+        );
+    }
+
 
     ////////////// PRIVATE METHODS //////////////
     

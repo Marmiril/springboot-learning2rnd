@@ -7,10 +7,12 @@
 package com.angel.springbootlearning.persistence4.ex55.service;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.exception.DuplicateProduct;
@@ -35,7 +37,7 @@ public class ProductService {
         validateRequest(request);
         
        // String sku = request.sku().trim().toUpperCase(Locale.ROOT);
-        if (repository.existsBySkuIgnoreCase(sku)) { throw new DuplicateProduct("Product SKU already exists!"); }
+        if (repository.existsBySkuIgnoreCase(request.sku())) { throw new DuplicateProduct("Product SKU already exists!"); }
 
         Product product = mapper.toModel(request);
 
@@ -48,6 +50,11 @@ public class ProductService {
             mapper.toResponse(savedProduct),
             "Product created successfully!"
         );
+    }
+
+    public ListProductResponse getAllProducts() {
+        List<ProductResponse> products = repository.findAll().stream().map(product -> new ProductResponse(mapper.toResponse(product), "Product found successfully!")).toList();
+        return new ListProductResponse(products);
     }
 
 

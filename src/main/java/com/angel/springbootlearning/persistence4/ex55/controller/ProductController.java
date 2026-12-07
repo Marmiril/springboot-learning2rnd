@@ -9,6 +9,7 @@ package com.angel.springbootlearning.persistence4.ex55.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -43,5 +44,8 @@ public class ProductController {
 
     @PatchMapping("/{id}")
     public ResponseEntity<ProductResponse> patchProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.patchProduct(id, request)); }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ProductResponse> deleteProductById(@PathVariable Long id) { return ResponseEntity.ok(service.deleteProductById(id)); }
     
 }

@@ -1,5 +1,31 @@
+/*
+ * Exercise 55 - Advanced Product Inventory Management
+ * Purpose: Expose REST endpoints for product inventory management.
+ * URLs: http://localhost:8080/app/ex55/products
+ */
+
 package com.angel.springbootlearning.persistence4.ex55.controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
+import com.angel.springbootlearning.persistence4.ex55.service.ProductService;
+
+@RestController 
+@RequestMapping("/app/ex55/products") 
 public class ProductController {
+
+    private final ProductService service;
+    
+    public ProductController(ProductService service) { this.service = service; }
+
+    @PostMapping 
+    public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest request) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createProduct(request)); }
     
 }

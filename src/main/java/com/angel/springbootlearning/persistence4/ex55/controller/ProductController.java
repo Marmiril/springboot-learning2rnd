@@ -49,4 +49,8 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public ResponseEntity<ProductResponse> deleteProductById(@PathVariable Long id) { return ResponseEntity.ok(service.deleteProductById(id)); }
     
+    @GetMapping("/low-stock")
+    public ResponseEntity<ListProductResponse> getLowStockProducts(@RequestParam Integer threshold) { return ResponseEntity.ok(service.getLowStockProducts(threshold)); }
+
+
 }

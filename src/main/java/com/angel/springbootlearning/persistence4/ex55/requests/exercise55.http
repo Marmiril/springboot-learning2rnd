@@ -243,3 +243,6 @@ DELETE {{baseUrl}}/{{missingId}}
 
 ### Verify remaining inventory [200]
 GET {{baseUrl}}
+
+### Get products under given stock
+GET /app/ex55/products/low-stock?threshold=10

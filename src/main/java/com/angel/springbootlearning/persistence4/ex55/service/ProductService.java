@@ -136,6 +136,13 @@ public class ProductService {
         );
     }
 
+    //////////// PERSONALIZED METHODS ///////////
+    public ListProductResponse getLowStockProducts(Integer threshold)  {
+        validateFields(threshold, "stock");
+        List<ProductResponse> products = repository.findLowStockProducts(threshold).stream().map(product -> new ProductResponse(mapper.toResponse(product), "Product found successfully!")).toList();
+        return new ListProductResponse(products);
+    }
+    
     ////////////// PRIVATE METHODS //////////////
     
     private void validateFields(Object value, String field) {

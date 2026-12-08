@@ -245,4 +245,21 @@ DELETE {{baseUrl}}/{{missingId}}
 GET {{baseUrl}}
 
 ### Get products under given stock
-GET /app/ex55/products/low-stock?threshold=10
+GET {{baseUrl}}/low-stock?threshold=10
+
+### Get products with stock below 5
+GET {{baseUrl}}/low-stock?threshold=5
+
+### Invalid negative threshold [400]
+GET {{baseUrl}}/low-stock?threshold=-1
+
+### Nop matching products [200 - Empty list]
+GET {{baseUrl}}/low-stock?threshold=0
+
+### Missing threshold [400]
+GET {{baseUrl}}/low-stock
+
+
+
+
+

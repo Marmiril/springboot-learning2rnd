@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.angel.springbootlearning.persistence4.ex55.models.Category;
 import com.angel.springbootlearning.persistence4.ex55.models.Product;
 
 
@@ -23,6 +24,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     @Query("SELECT SUM(p.price * p.stock) FROM product55 p")
     BigDecimal calculateTotalInventoryValue();
+
+    @Query("SELECT COALESCE(SUM(p.price * p.stock), 0) FROM product55 p WHERE P.category = :category")
+    BigDecimal calculateInventoryValueByCategory(@Param("category") Category category);
 
 
     boolean existsBySkuIgnoreCase(String sku);

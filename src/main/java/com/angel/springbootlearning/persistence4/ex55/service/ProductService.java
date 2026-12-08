@@ -145,6 +145,8 @@ public class ProductService {
 
     public BigDecimal getTotalInventoryValue() { return repository.calculateTotalInventoryValue(); }
     
+    public BigDecimal getTotalValueByCategory(Category category) { return repository.calculateInventoryValueByCategory(category); }
+
     ////////////// PRIVATE METHODS //////////////
     
     private void validateFields(Object value, String field) {

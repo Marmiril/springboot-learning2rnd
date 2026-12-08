@@ -142,6 +142,8 @@ public class ProductService {
         List<ProductResponse> products = repository.findLowStockProducts(threshold).stream().map(product -> new ProductResponse(mapper.toResponse(product), "Product found successfully!")).toList();
         return new ListProductResponse(products);
     }
+
+    public BigDecimal getTotalInventoryValue() { return repository.calculateTotalInventoryValue(); }
     
     ////////////// PRIVATE METHODS //////////////
     

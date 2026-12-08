@@ -265,5 +265,7 @@ GET {{baseUrl}}/inventory-value
 ### Get total value by category
 GET {{baseUrl}}/inventory-value?category=COMPUTERS
 
+### Get products above average price [200]
+GET {{baseUrl}}/above-average-price
 
 

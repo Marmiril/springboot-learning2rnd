@@ -262,6 +262,8 @@ GET {{baseUrl}}/low-stock
 ### Get total inventory value
 GET {{baseUrl}}/inventory-value
 
+### Get total value by category
+GET {{baseUrl}}/inventory-value?category=COMPUTERS
 
 
 

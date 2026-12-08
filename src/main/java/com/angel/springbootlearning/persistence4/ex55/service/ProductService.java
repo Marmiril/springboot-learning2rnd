@@ -42,9 +42,6 @@ public class ProductService {
 
         Product product = mapper.toModel(request);
 
-        // Normalize the SKU before persisting the entity
-       // product.setSku(sku);
-
         Product savedProduct = repository.save(product);
 
         return new ProductResponse(
@@ -146,6 +143,15 @@ public class ProductService {
     public BigDecimal getTotalInventoryValue() { return repository.calculateTotalInventoryValue(); }
     
     public BigDecimal getTotalValueByCategory(Category category) { return repository.calculateInventoryValueByCategory(category); }
+
+    public ListProductResponse getProductsAboveAvgPrice() { 
+        List<ProductResponse> products = repository.findProductsAboveAveragePrice().stream()
+            .map(product -> new ProductResponse(
+                mapper.toResponse(product),
+                "Product found successfully!"))
+            .toList();
+        return new ListProductResponse(products);
+     }
 
     ////////////// PRIVATE METHODS //////////////
     

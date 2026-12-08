@@ -1,0 +1,244 @@
+### Exercise 55 - Product Inventory Management
+### CRUD tests
+
+@baseUrl = http://localhost:8080/app/ex55/products
+@missingId = 99999999
+
+
+##################################################
+# 1. CREATE
+##################################################
+
+### Create test product [201]
+# @name createProduct
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test Keyboard",
+    "sku": "TEST-010",
+    "category": "PERIPHERALS",
+    "price": 49.99,
+    "stock": 10
+}
+
+
+### Duplicate SKU [409]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Another Keyboard",
+    "sku": "test-001",
+    "category": "PERIPHERALS",
+    "price": 59.99,
+    "stock": 5
+}
+
+
+### Blank name [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "",
+    "sku": "TEST-002",
+    "category": "PERIPHERALS",
+    "price": 49.99,
+    "stock": 10
+}
+
+
+### Invalid category [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test Product",
+    "sku": "TEST-003",
+    "category": "INVALID_CATEGORY",
+    "price": 49.99,
+    "stock": 10
+}
+
+
+### Negative price [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test Product",
+    "sku": "TEST-004",
+    "category": "OTHER",
+    "price": -10,
+    "stock": 10
+}
+
+
+### Negative stock [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test Product",
+    "sku": "TEST-005",
+    "category": "OTHER",
+    "price": 10,
+    "stock": -5
+}
+
+
+### Empty request [400]
+POST {{baseUrl}}
+Content-Type: application/json
+
+{}
+
+
+##################################################
+# 2. READ
+##################################################
+
+### Get all products [200]
+GET {{baseUrl}}
+
+
+### Get test product by ID [200]
+GET {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+
+
+### Product not found [404]
+GET {{baseUrl}}/{{missingId}}
+
+
+##################################################
+# 3. UPDATE - PUT
+##################################################
+
+### Complete product update [200]
+PUT {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "name": "Updated Test Keyboard",
+    "sku": "TEST-001",
+    "category": "PERIPHERALS",
+    "price": 69.99,
+    "stock": 20
+}
+
+
+### Update with duplicated SKU [409]
+PUT {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "name": "Updated Test Keyboard",
+    "sku": "COM-001",
+    "category": "PERIPHERALS",
+    "price": 69.99,
+    "stock": 20
+}
+
+
+### Missing required fields [400]
+PUT {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "stock": 30
+}
+
+
+### Update nonexistent product [404]
+PUT {{baseUrl}}/{{missingId}}
+Content-Type: application/json
+
+{
+    "name": "Test Product",
+    "sku": "TEST-006",
+    "category": "OTHER",
+    "price": 10,
+    "stock": 5
+}
+
+
+##################################################
+# 4. UPDATE - PATCH
+##################################################
+
+### Update stock only [200]
+PATCH {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "stock": 35
+}
+
+
+### Update price and category [200]
+PATCH {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "price": 79.99,
+    "category": "ACCESSORIES"
+}
+
+
+### Verify partial update [200]
+GET {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+
+
+### Duplicate SKU [409]
+PATCH {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "sku": "COM-001"
+}
+
+
+### Negative stock [400]
+PATCH {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{
+    "stock": -10
+}
+
+
+### Empty PATCH request [400]
+PATCH {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+Content-Type: application/json
+
+{}
+
+
+### Patch nonexistent product [404]
+PATCH {{baseUrl}}/{{missingId}}
+Content-Type: application/json
+
+{
+    "stock": 10
+}
+
+
+##################################################
+# 5. DELETE - RUN LAST
+##################################################
+
+### Delete test product [200]
+DELETE {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+
+
+### Verify deletion [404]
+GET {{baseUrl}}/{{createProduct.response.body.$.product.id}}
+
+
+### Delete nonexistent product [404]
+DELETE {{baseUrl}}/{{missingId}}
+
+
+### Verify remaining inventory [200]
+GET {{baseUrl}}

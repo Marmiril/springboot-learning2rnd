@@ -6,6 +6,7 @@
 
 package com.angel.springbootlearning.persistence4.ex55.repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,6 +20,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Retrieve products whose stock is below the specified threshold.
     @Query("SELECT p FROM product55 p WHERE p.stock < :threshold")
     List<Product> findLowStockProducts(@Param("threshold") Integer threshold);
+
+    @Query("SELECT SUM(p.price * p.stock) FROM product55 p")
+    BigDecimal calculateTotalInventoryValue();
+
 
     boolean existsBySkuIgnoreCase(String sku);
 

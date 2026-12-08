@@ -21,7 +21,8 @@ Content-Type: application/json
     "price": 49.99,
     "stock": 10
 }
-
+### Get the previously created product
+GET {{baseUrl}}/{{createProduct.response.body.$.product.id}}
 
 ### Duplicate SKU [409]
 POST {{baseUrl}}

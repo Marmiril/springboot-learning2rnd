@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
+import com.angel.springbootlearning.persistence4.ex55.models.Category;
 import com.angel.springbootlearning.persistence4.ex55.service.ProductService;
 
 @RestController 
@@ -57,4 +58,7 @@ public class ProductController {
 
     @GetMapping("/inventory-value")
     public ResponseEntity<BigDecimal> getTotalInventoryValue() { return ResponseEntity.ok(service.getTotalInventoryValue()); }
+
+    @GetMapping(value = "/invetory-value", params= "category")    
+    public ResponseEntity<BigDecimal> getTotalValueByCategory(@RequestParam Category category) { return ResponseEntity.ok(service.getTotalValueByCategory(category)); }
 }

@@ -259,6 +259,8 @@ GET {{baseUrl}}/low-stock?threshold=0
 ### Missing threshold [400]
 GET {{baseUrl}}/low-stock
 
+### Get total inventory value
+GET {{baseUrl}}/inventory-value
 
 
 

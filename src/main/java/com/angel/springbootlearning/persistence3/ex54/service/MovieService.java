@@ -1,11 +1,9 @@
 package com.angel.springbootlearning.persistence3.ex54.service;
 
 import java.math.BigDecimal;
-import java.security.PublicKey;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.apache.el.stream.Optional;
 import org.springframework.stereotype.Service;
 
 import com.angel.springbootlearning.persistence3.ex54.dto.ListMovieResponse;

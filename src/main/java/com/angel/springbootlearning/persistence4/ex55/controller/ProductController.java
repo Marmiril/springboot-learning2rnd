@@ -53,5 +53,6 @@ public class ProductController {
     @GetMapping("/low-stock")
     public ResponseEntity<ListProductResponse> getLowStockProducts(@RequestParam Integer threshold) { return ResponseEntity.ok(service.getLowStockProducts(threshold)); }
 
-
+    @GetMapping("/inventory-value")
+    public ResponseEntity<BigDecimal> getTotalInventoryValue() { return ResponseEntity.ok(service.getTotalInventoryValue()); }
 }

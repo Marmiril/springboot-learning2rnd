@@ -157,7 +157,9 @@ public class ProductService {
 
     public List<InventoryStatisticsResponse> getInventoryStatisticsByCategory() { return repository.getInventoryStatisticsByCategory(); }
 
-    public List<InventoryStatisticsResponse> getCategoriesBelowMinimumStock(Integer minimumStock) { return repository.findCategoriesBelowMinimumStock(minimumStock); }
+    public List<InventoryStatisticsResponse> getCategoriesBelowMinimumStock(Integer minimumStock) { 
+        validateFields(minimumStock, "stock");
+        return repository.findCategoriesBelowMinimumStock(minimumStock); }
 
 
     ////////////// PRIVATE METHODS //////////////

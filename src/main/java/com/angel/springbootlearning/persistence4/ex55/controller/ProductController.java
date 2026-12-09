@@ -69,4 +69,7 @@ public class ProductController {
 
     @GetMapping(value="/statistics")
     public ResponseEntity<List<InventoryStatisticsResponse>> getInventoryStatisticsByCategory() { return  ResponseEntity.ok(service.getInventoryStatisticsByCategory()); }
+
+    @GetMapping(value="/statistics", params="minimumStock")
+    public ResponseEntity<List<InventoryStatisticsResponse>> getCategoriesBelowMinimumStock(@RequestParam Integer minimumStock) { return ResponseEntity.ok(service.getCategoriesBelowMinimumStock(minimumStock)); }
 }

@@ -44,10 +44,11 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             """)
     List<InventoryStatisticsResponse> getInventoryStatisticsByCategory();
     
+    // Filter categories by their aggregated stock.
     @Query("""
-            SELECT NEW com.angel.springbootlearing.persistence4.ex55.InventoryStatisticsResponse(
+            SELECT NEW com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse(
                 p.category,
-                COUNT p,
+                COUNT(p),
                 SUM(p.stock),
                 SUM(p.price * p.stock)
             )
@@ -55,10 +56,10 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             GROUP BY p.category
             HAVING SUM(p.stock) < :minimumStock
             """)
-    List<InventoryStatisticsResponse> findCategoresBelowMinimumStock(
+    List<InventoryStatisticsResponse> findCategoriesBelowMinimumStock(
         @Param("minimumStock") Integer minimumStock
     );
-        
+            
 
     boolean existsBySkuIgnoreCase(String sku);
 

@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;
@@ -29,7 +30,8 @@ public class ProductService {
 
     private final ProductRepository repository;
     private final ProductMapper mapper;
-    
+
+
     public ProductService(ProductRepository repository, ProductMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
@@ -159,7 +161,21 @@ public class ProductService {
 
     public List<InventoryStatisticsResponse> getCategoriesBelowMinimumStock(Integer minimumStock) { 
         validateFields(minimumStock, "stock");
-        return repository.findCategoriesBelowMinimumStock(minimumStock); }
+        return repository.findCategoriesBelowMinimumStock(minimumStock);
+    }
+
+    // Sort sort = Sort.by(Sort.Direction.ASC, "price");
+    public ListProductResponse getSortedProducts(String sortBy, Sort.Direction direction) {
+        // Build the sorting criteria dynamically
+        Sort sort = Sort.by(direction, sortBy);
+
+        List<ProductResponse> products = repository.findAll(sort).stream()
+            .map(product -> new ProductResponse(
+                mapper.toResponse(product),
+                "Product found successfully!"))
+            .toList();  
+        return new ListProductResponse(products);
+    }
 
 
     ////////////// PRIVATE METHODS //////////////

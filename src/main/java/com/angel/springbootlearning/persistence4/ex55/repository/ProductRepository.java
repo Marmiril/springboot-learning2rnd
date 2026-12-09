@@ -58,8 +58,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             """)
     List<InventoryStatisticsResponse> findCategoriesBelowMinimumStock(
         @Param("minimumStock") Integer minimumStock
-    );
-            
+    );            
 
     boolean existsBySkuIgnoreCase(String sku);
 

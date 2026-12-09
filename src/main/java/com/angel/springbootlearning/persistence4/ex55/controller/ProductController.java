@@ -9,6 +9,7 @@ package com.angel.springbootlearning.persistence4.ex55.controller;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -72,4 +73,11 @@ public class ProductController {
 
     @GetMapping(value="/statistics", params="minimumStock")
     public ResponseEntity<List<InventoryStatisticsResponse>> getCategoriesBelowMinimumStock(@RequestParam Integer minimumStock) { return ResponseEntity.ok(service.getCategoriesBelowMinimumStock(minimumStock)); }
+
+    @GetMapping("/sorted")
+    public ResponseEntity<ListProductResponse> getSortedProducts(
+            @RequestParam String sortBy,
+            @RequestParam Sort.Direction direction) {
+        return ResponseEntity.ok(service.getSortedProducts(sortBy, direction)); }
+    
 }

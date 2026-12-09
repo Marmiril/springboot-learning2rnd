@@ -189,10 +189,14 @@ public class ProductService {
 
     
 
-    public Page<Product> getPaginatedProducts(int page, int size) {
+    public Page<ProductResponse> getPaginatedProducts(int page, int size) {
         // Build the pagination criteria
         Pageable pageable = PageRequest.of(page, size);
-        return repository.findAll(pageable);
+        return repository.findAll(pageable)
+            .map(product -> new ProductResponse(
+                mapper.toResponse(product),
+                "Product found successfully!"
+            ));
     }
 
 

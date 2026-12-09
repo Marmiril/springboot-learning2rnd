@@ -12,6 +12,7 @@ import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
@@ -133,6 +134,7 @@ public class ProductService {
         );
     }
 
+
     //////////// PERSONALIZED METHODS ///////////
     public ListProductResponse getLowStockProducts(Integer threshold)  {
         validateFields(threshold, "stock");
@@ -151,7 +153,12 @@ public class ProductService {
                 "Product found successfully!"))
             .toList();
         return new ListProductResponse(products);
-     }
+    }
+
+    public List<InventoryStatisticsResponse> getInventoryStatisticsByCategory(Category category) {
+        return repository.getInventoryStatisticsByCategory();
+    }
+
 
     ////////////// PRIVATE METHODS //////////////
     

@@ -33,14 +33,16 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findProductsAboveAveragePrice();
 
     @Query("""
-            SELECT p.category,
+            SELECT NEW com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse(
+                p.category,
                 COUNT(p),
                 SUM(p.stock),
                 SUM(p.price * p.stock)
+            )
             FROM product55 p
             GROUP BY p.category
             """)
-    InventoryStatisticsResponse calculateInventoryStatisticsByCategory();
+    List<InventoryStatisticsResponse> getInventoryStatisticsByCategory();
     
         
         

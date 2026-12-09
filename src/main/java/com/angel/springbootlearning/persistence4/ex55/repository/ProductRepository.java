@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;
 import com.angel.springbootlearning.persistence4.ex55.models.Category;
 import com.angel.springbootlearning.persistence4.ex55.models.Product;
 
@@ -31,12 +32,17 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM product55 p WHERE p.price > (SELECT AVG(p2.price) FROM product55 p2)")
     List<Product> findProductsAboveAveragePrice();
 
-    @Query("SELECT p.category, 
+    @Query("""
+            SELECT p.category,
                 COUNT(p),
                 SUM(p.stock),
-                SUM(p.price * p.stock
+                SUM(p.price * p.stock)
             FROM product55 p
-            GROUP BY p.category")
+            GROUP BY p.category
+            """)
+    InventoryStatisticsResponse calculateInventoryStatisticsByCategory();
+    
+        
         
 
     boolean existsBySkuIgnoreCase(String sku);

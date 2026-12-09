@@ -31,6 +31,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM product55 p WHERE p.price > (SELECT AVG(p2.price) FROM product55 p2)")
     List<Product> findProductsAboveAveragePrice();
 
+    @Query("SELECT p.category, 
+                COUNT(p),
+                SUM(p.stock),
+                SUM(p.price * p.stock
+            FROM product55 p
+            GROUP BY p.category")
+        
+
     boolean existsBySkuIgnoreCase(String sku);
 
     boolean existsBySkuIgnoreCaseAndIdNot(String sku, Long id);

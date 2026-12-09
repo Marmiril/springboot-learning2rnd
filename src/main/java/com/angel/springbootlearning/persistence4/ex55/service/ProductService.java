@@ -155,7 +155,7 @@ public class ProductService {
         return new ListProductResponse(products);
     }
 
-    public List<InventoryStatisticsResponse> getInventoryStatisticsByCategory(Category category) {
+    public List<InventoryStatisticsResponse> getInventoryStatisticsByCategory() {
         return repository.getInventoryStatisticsByCategory();
     }
 

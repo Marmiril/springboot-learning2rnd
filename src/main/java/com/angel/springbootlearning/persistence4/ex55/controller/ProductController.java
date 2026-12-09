@@ -7,6 +7,7 @@
 package com.angel.springbootlearning.persistence4.ex55.controller;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
@@ -64,4 +66,7 @@ public class ProductController {
 
     @GetMapping("above-average-price")
     public ResponseEntity<ListProductResponse> getProductsAboveAvgPrice() { return ResponseEntity.ok(service.getProductsAboveAvgPrice()); }
+
+    @GetMapping(value="/statistics")
+    public ResponseEntity<List<InventoryStatisticsResponse>> getInventoryStatisticsByCategory () { return  ResponseEntity.ok(service.getInventoryStatisticsByCategory()); }
 }

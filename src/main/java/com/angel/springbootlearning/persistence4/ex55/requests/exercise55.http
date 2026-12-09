@@ -271,3 +271,7 @@ GET {{baseUrl}}/above-average-price
 ### Get inventory statistics by category [200]
 GET {{baseUrl}}/statistics
 
+### Get categories below minimum stock
+GET {{baseUrl}}/statistics?minimumStock=20
+
+

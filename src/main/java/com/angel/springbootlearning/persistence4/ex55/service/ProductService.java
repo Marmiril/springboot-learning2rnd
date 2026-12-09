@@ -11,6 +11,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -31,7 +34,7 @@ public class ProductService {
 
     private final ProductRepository repository;
     private final ProductMapper mapper;
-    
+
     private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("name", "price", "stock", "category");
 
 
@@ -183,6 +186,15 @@ public class ProductService {
             .toList();  
         return new ListProductResponse(products);
     }
+
+    
+
+    public Page<Product> getPaginatedProducts(int page, int size) {
+        // Build the pagination criteria
+        Pageable pageable = PageRequest.of(page, size);
+        return repository.findAll(pageable);
+    }
+
 
     ////////////// PRIVATE METHODS //////////////
     

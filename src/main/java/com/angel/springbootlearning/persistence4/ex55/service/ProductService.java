@@ -9,6 +9,7 @@ package com.angel.springbootlearning.persistence4.ex55.service;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -166,6 +167,10 @@ public class ProductService {
 
     // Sort sort = Sort.by(Sort.Direction.ASC, "price");
     public ListProductResponse getSortedProducts(String sortBy, Sort.Direction direction) {
+       
+        // Ensure that the request sorting field is allowed
+        if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) { throw new InvalidProduct("Invalid sorting field: " + sortBy); }
+       
         // Build the sorting criteria dynamically
         Sort sort = Sort.by(direction, sortBy);
 
@@ -177,6 +182,8 @@ public class ProductService {
         return new ListProductResponse(products);
     }
 
+    private static final Set<String> ALLOWED_SORT_FIELDS = 
+        Set.of("name", "price", "stock", "category");
 
     ////////////// PRIVATE METHODS //////////////
     

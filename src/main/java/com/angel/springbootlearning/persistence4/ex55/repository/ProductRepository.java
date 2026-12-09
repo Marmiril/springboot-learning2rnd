@@ -44,7 +44,20 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             """)
     List<InventoryStatisticsResponse> getInventoryStatisticsByCategory();
     
-        
+    @Query("""
+            SELECT NEW com.angel.springbootlearing.persistence4.ex55.InventoryStatisticsResponse(
+                p.category,
+                COUNT p,
+                SUM(p.stock),
+                SUM(p.price * p.stock)
+            )
+            FROM product55 p
+            GROUP BY p.category
+            HAVING SUM(p.stock) < :minimumStock
+            """)
+    List<InventoryStatisticsResponse> findCategoresBelowMinimumStock(
+        @Param("minimumStock") Integer minimumStock
+    );
         
 
     boolean existsBySkuIgnoreCase(String sku);

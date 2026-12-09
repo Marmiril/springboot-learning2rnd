@@ -31,6 +31,8 @@ public class ProductService {
 
     private final ProductRepository repository;
     private final ProductMapper mapper;
+    
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of("name", "price", "stock", "category");
 
 
     public ProductService(ProductRepository repository, ProductMapper mapper) {
@@ -181,9 +183,6 @@ public class ProductService {
             .toList();  
         return new ListProductResponse(products);
     }
-
-    private static final Set<String> ALLOWED_SORT_FIELDS = 
-        Set.of("name", "price", "stock", "category");
 
     ////////////// PRIVATE METHODS //////////////
     

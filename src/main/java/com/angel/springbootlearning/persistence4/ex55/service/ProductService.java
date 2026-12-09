@@ -190,8 +190,11 @@ public class ProductService {
     
 
     public Page<ProductResponse> getPaginatedProducts(int page, int size) {
+        validateFields(page, "page");
+        validateFields(size, "size");
+        
         // Build the pagination criteria
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(page, size); // Page dispone de su propio método map(), por lo que no necesitamos utilizar stream() ni toList().
         return repository.findAll(pageable)
             .map(product -> new ProductResponse(
                 mapper.toResponse(product),
@@ -210,6 +213,8 @@ public class ProductService {
             case "category" -> { if (!(value instanceof Category)) { throw new InvalidProduct("Invalid category!"); } }
             case "price" -> { if (!(value instanceof BigDecimal price) || price.signum() < 0) { throw new InvalidProduct("Invalid price!"); } }
             case "stock" -> { if (!(value instanceof Integer stock) || stock < 0) { throw new InvalidProduct("Invalid stock!"); } }
+            case "page" -> { if (!(value instanceof Integer page) || page < 0) { throw new InvalidProduct("Page cannot be negative!"); } }
+            case "size" -> { if (!(value instanceof Integer size) || size < 1 || size > 100) { throw new InvalidProduct("Page size must be betwee 1 and 100!"); } }
             default -> throw new IllegalArgumentException("Unknown field: " + field);
         }    
     }

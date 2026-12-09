@@ -68,5 +68,5 @@ public class ProductController {
     public ResponseEntity<ListProductResponse> getProductsAboveAvgPrice() { return ResponseEntity.ok(service.getProductsAboveAvgPrice()); }
 
     @GetMapping(value="/statistics")
-    public ResponseEntity<List<InventoryStatisticsResponse>> getInventoryStatisticsByCategory () { return  ResponseEntity.ok(service.getInventoryStatisticsByCategory()); }
+    public ResponseEntity<List<InventoryStatisticsResponse>> getInventoryStatisticsByCategory() { return  ResponseEntity.ok(service.getInventoryStatisticsByCategory()); }
 }

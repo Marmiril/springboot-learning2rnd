@@ -9,6 +9,7 @@ package com.angel.springbootlearning.persistence4.ex55.controller;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -79,5 +80,12 @@ public class ProductController {
             @RequestParam String sortBy,
             @RequestParam Sort.Direction direction) {
         return ResponseEntity.ok(service.getSortedProducts(sortBy, direction)); }
-    
+   
+
+    @GetMapping("/paginated")
+    public ResponseEntity<Page<ProductResponse>> getPaginatedProducts(
+            @RequestParam int page,
+            @RequestParam int size) {
+        return ResponseEntity.ok(service.getPaginatedProducts(page, size)); 
+    }
 }

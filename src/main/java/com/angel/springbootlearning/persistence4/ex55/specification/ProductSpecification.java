@@ -38,4 +38,15 @@ public class ProductSpecification {
             criteriaBuilder.lessThanOrEqualTo(root.get("price"), maxPrice);
     }
 
+    // Filter products by minimum stock
+    public static Specification<Product> hasMinStock(Integer minStock) {
+        return (root, query, criteriaBuilder) ->
+            criteriaBuilder.greaterThanOrEqualTo(root.get("stock"), minStock);
+    }
+
+    // Products by maximum stock
+     public static Specification<Product> hasMaxStock(Integer maxStock) {
+        return (root, query, criteriaBuilder) ->
+            criteriaBuilder.lessThanOrEqualTo(root.get("stock"), maxStock);
+     }
 }

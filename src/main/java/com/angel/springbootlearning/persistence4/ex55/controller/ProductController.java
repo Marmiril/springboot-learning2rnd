@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,6 +29,7 @@ import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsRes
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductSearchRequest;
 import com.angel.springbootlearning.persistence4.ex55.models.Category;
 import com.angel.springbootlearning.persistence4.ex55.service.ProductService;
 
@@ -96,5 +98,16 @@ public class ProductController {
             @RequestParam(defaultValue="ASC") Sort.Direction direction) {
 
         return ResponseEntity.ok(service.getPaginatedSortedProducts(page, size, sortBy, direction));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<Page<ProductResponse>> searchProducts(
+        @ModelAttribute ProductSearchRequest request,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "5") int size,
+        @RequestParam(defaultValue = "name") String sortBy,
+        @RequestParam(defaultValue = "ASC") Sort.Direction direction
+    ) {
+        return ResponseEntity.ok(service.searchProducts(request, page, size, sortBy, direction));
     }
 }

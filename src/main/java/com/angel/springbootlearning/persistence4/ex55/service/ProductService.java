@@ -234,7 +234,7 @@ public class ProductService {
         if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) { throw new InvalidProduct ("Invalid sorting field: " + sortBy); }
 
         // Biuld dinamic filtering conditions
-        Specification<Product> spec = buildSpecification(category, name, minPrice, maxPrice, minStock, maxStock);
+        Specification<Product> spec = buildSpecification(request);
 
         // Combine sorting and pagination cirteria
         Sort sort = Sort.by(direction, sortBy).and(Sort.by("id")) ;
@@ -245,7 +245,7 @@ public class ProductService {
             .map(product -> new ProductResponse(
                 mapper.toResponse(product),
                 "Product found successfully!"
-            ));
+        ));
     }
 
     ////////////// PRIVATE METHODS //////////////

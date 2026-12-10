@@ -312,3 +312,9 @@ GET {{baseUrl}}/paginated-sorted?page=0&size=5&sortBy=price&direction=DESC
 
 ### Sort by stock descending [200]
 GET {{baseUrl}}/paginated-sorted?page=0&size=10&sortBy=stock&direction=DESC
+
+### Search by category [200]
+GET {{baseUrl}}/search?category=COMPUTERS
+
+### Search by partial name
+GET {{baseUrl}}/search?name=keyboard

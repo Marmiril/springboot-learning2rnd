@@ -303,3 +303,12 @@ GET {{baseUrl}}/paginted?page=0&size=101
 
 ### Empty page [200]
 GET {{baseUrl}}/paginated?page=999&size=5
+
+### First page sorted by price ascending [200]
+GET {{baseUrl}}/paginated-sorted?page=0&size=5&sortBy=price&direction=ASC
+
+### Sort by price descending
+GET {{baseUrl}}/paginated-sorted?page=0&size=5&sortBy=price&direction=DESC
+
+### Sort by stock descending [200]
+GET {{baseUrl}}/paginated-sorted?page=0&size=10&sortBy=stock&direction=DESC

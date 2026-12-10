@@ -80,7 +80,6 @@ public class ProductController {
             @RequestParam String sortBy,
             @RequestParam Sort.Direction direction) {
         return ResponseEntity.ok(service.getSortedProducts(sortBy, direction)); }
-   
 
     @GetMapping("/paginated")
     public ResponseEntity<Page<ProductResponse>> getPaginatedProducts(
@@ -88,4 +87,14 @@ public class ProductController {
             @RequestParam int size) {
         return ResponseEntity.ok(service.getPaginatedProducts(page, size)); 
     }
+
+    @GetMapping("/paginated")
+    public ResponseEntity<Page<ProductResponse>> getPaginatedSortedProducts(
+            @RequestParam(defaultValue="0") int page,
+            @RequestParam(defaultValue="5") int size, 
+            @RequestParam(defaultValue="name") String sortBy,
+            @RequestParam(defaultValue="ASC") Sort.Direction direction) {
+
+                return ResponseEntity.ok(service.getPaginatedSortedProducts(page, size, sortBy, direction));
+            }
 }

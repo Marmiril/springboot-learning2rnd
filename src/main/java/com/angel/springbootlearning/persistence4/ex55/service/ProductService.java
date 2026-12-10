@@ -250,6 +250,27 @@ public class ProductService {
 
     private Product getById(Long id) { return repository.findById(id).orElseThrow(() -> new ProductNotFound(id)); }
 
+    private void validateFilters(
+        Category category,
+        String name,
+        BigDecimal minPrice,
+        BigDecimal maxPrice,
+        Integer minStock,
+        Integer maxStock
+    ) {
+        if (category != null) { validateFields(category, "category"); }
+        if (name != null) { validateFields(name, "name"); }
+        if (minPrice != null) { validateFields(minPrice, "price"); }
+        if (maxPrice != null) { validateFields(maxPrice, "price"); }
+        if (minStock != null) { validateFields(minStock, "stock"); }
+        if (maxStock != null) { validateFields(maxStock, "stock"); }
+
+        // Ensure price range is valid
+        if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0) { throw new InvalidProduct("Minimum price cannot exceed maximum price!"); }        
+        if (minStock != null && maxStock != null && minStock > maxStock) { throw new InvalidProduct("Minimum stock cannto exceed maximum stock!"); }
+    }
+
+
     private Specification<Product> buildSpecification(
         Category category,
         String name,

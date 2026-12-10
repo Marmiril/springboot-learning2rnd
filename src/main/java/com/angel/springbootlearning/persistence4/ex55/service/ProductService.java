@@ -23,6 +23,7 @@ import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsRes
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductResponse;
+import com.angel.springbootlearning.persistence4.ex55.dto.ProductSearchRequest;
 import com.angel.springbootlearning.persistence4.ex55.exception.DuplicateProduct;
 import com.angel.springbootlearning.persistence4.ex55.exception.InvalidProduct;
 import com.angel.springbootlearning.persistence4.ex55.exception.ProductNotFound;
@@ -219,19 +220,14 @@ public class ProductService {
     }
 
     public Page<ProductResponse> searchProducts(
-        Category category,
-        String name,
-        BigDecimal minPrice,
-        BigDecimal maxPrice,
-        Integer minStock,
-        Integer maxStock,
+        ProductSearchRequest request,
         int page, 
         int size,
         String sortBy,
         Sort.Direction direction) {
 
         // Validate search fields and paginatio parameters
-        validateFilters(category, name, minPrice, maxPrice, minStock, maxStock);
+        validateFilters(request);
         validateFields(page, "page");
         validateFields(size, "size");
 
@@ -280,44 +276,30 @@ public class ProductService {
 
     private Product getById(Long id) { return repository.findById(id).orElseThrow(() -> new ProductNotFound(id)); }
 
-    private void validateFilters(
-        Category category,
-        String name,
-        BigDecimal minPrice,
-        BigDecimal maxPrice,
-        Integer minStock,
-        Integer maxStock
-    ) {
-        if (category != null) { validateFields(category, "category"); }
-        if (name != null) { validateFields(name, "name"); }
-        if (minPrice != null) { validateFields(minPrice, "price"); }
-        if (maxPrice != null) { validateFields(maxPrice, "price"); }
-        if (minStock != null) { validateFields(minStock, "stock"); }
-        if (maxStock != null) { validateFields(maxStock, "stock"); }
+    private void validateFilters(ProductSearchRequest request) {
+        if (request.category() != null) { validateFields(request.category(), "category"); }
+        if (request.name    () != null) { validateFields(request.name    (), "name");     }
+        if (request.minPrice() != null) { validateFields(request.minPrice(), "price");    }
+        if (request.maxPrice() != null) { validateFields(request.maxPrice(), "price");    }
+        if (request.minStock() != null) { validateFields(request.minStock(), "stock");    }
+        if (request.maxStock() != null) { validateFields(request.maxStock(), "stock");    }
 
         // Ensure price range is valid
-        if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0) { throw new InvalidProduct("Minimum price cannot exceed maximum price!"); }        
-        if (minStock != null && maxStock != null && minStock > maxStock) { throw new InvalidProduct("Minimum stock cannto exceed maximum stock!"); }
+        if (request.minPrice() != null && request.maxPrice() != null && request.minPrice().compareTo(request.maxPrice()) > 0) { throw new InvalidProduct("Minimum price cannot exceed maximum price!"); }        
+        if (request.minStock() != null && request.maxStock() != null && request.minStock() > request.maxStock())              { throw new InvalidProduct("Minimum stock cannto exceed maximum stock!"); }
     }
 
-    private Specification<Product> buildSpecification(
-        Category category,
-        String name,
-        BigDecimal minPrice,
-        BigDecimal maxPrice,
-        Integer minStock,
-        Integer maxStock
-    ) {
+    private Specification<Product> buildSpecification(ProductSearchRequest request) {
         // Initialize the specifications without filtering conditions.
         Specification<Product> spec = (root, query, cb) -> cb.conjunction();
 
         // Add only the filtes provided by the user
-        if (category != null) { spec = spec.and(ProductSpecification.hasCategory(category)); }
-        if (name != null) { spec = spec.and(ProductSpecification.containsName(name)); }
-        if (minPrice != null) { spec = spec.and(ProductSpecification.hasMinPrice(minPrice)); }
-        if (maxPrice != null) { spec = spec.and(ProductSpecification.hasMaxPrice(maxPrice)); }
-        if (minStock != null) { spec = spec.and(ProductSpecification.hasMinStock(minStock)); }
-        if (maxStock != null) { spec = spec.and(ProductSpecification.hasMaxStock(maxStock)); }
+        if (request.category() != null) { spec = spec.and(ProductSpecification.hasCategory (request.category())); }
+        if (request.name    () != null) { spec = spec.and(ProductSpecification.containsName(request.name    ())); }
+        if (request.minPrice() != null) { spec = spec.and(ProductSpecification.hasMinPrice (request.minPrice())); }
+        if (request.maxPrice() != null) { spec = spec.and(ProductSpecification.hasMaxPrice (request.maxPrice())); }
+        if (request.minStock() != null) { spec = spec.and(ProductSpecification.hasMinStock (request.minStock())); }
+        if (request.maxStock() != null) { spec = spec.and(ProductSpecification.hasMaxStock (request.maxStock())); }
 
         return spec;
     }

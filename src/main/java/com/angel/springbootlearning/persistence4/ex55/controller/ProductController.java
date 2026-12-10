@@ -63,7 +63,7 @@ public class ProductController {
     @GetMapping("/inventory-value")
     public ResponseEntity<BigDecimal> getTotalInventoryValue() { return ResponseEntity.ok(service.getTotalInventoryValue()); }
 
-    @GetMapping(value = "/invetory-value", params= "category")    
+    @GetMapping(value = "/inventory-value", params= "category")    
     public ResponseEntity<BigDecimal> getTotalValueByCategory(@RequestParam Category category) { return ResponseEntity.ok(service.getTotalValueByCategory(category)); }
 
     @GetMapping("above-average-price")

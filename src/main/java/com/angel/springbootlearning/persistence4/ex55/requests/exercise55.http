@@ -293,13 +293,13 @@ GET {{baseUrl}}/paginated?page=0&size=5
 GET {{baseUrl}}/paginated?page=1&size=5
 
 ### Invalid page - [400]
-GET {{baseUrl}}/paginted?page=-1&size=5
+GET {{baseUrl}}/paginated?page=-1&size=5
 
 ### Invalid size - [400]
-GET {{baseUrl}}/paginted?page=1&size=0
+GET {{baseUrl}}/paginated?page=1&size=0
 
 ### Exceed maximum page size [400]
-GET {{baseUrl}}/paginted?page=0&size=101
+GET {{baseUrl}}/paginated?page=0&size=101
 
 ### Empty page [200]
 GET {{baseUrl}}/paginated?page=999&size=5

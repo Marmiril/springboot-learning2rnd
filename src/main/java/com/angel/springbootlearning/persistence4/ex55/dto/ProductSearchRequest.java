@@ -12,5 +12,5 @@ public record ProductSearchRequest(
     BigDecimal minPrice,
     BigDecimal maxPrice,
     Integer minStock,
-    Integer maxStock,
+    Integer maxStock
 ) {}

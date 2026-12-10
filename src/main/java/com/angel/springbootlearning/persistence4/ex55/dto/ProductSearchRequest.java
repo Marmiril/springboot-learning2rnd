@@ -13,6 +13,4 @@ public record ProductSearchRequest(
     BigDecimal maxPrice,
     Integer minStock,
     Integer maxStock,
-    String sortBy,
-    Sort.Direction direction
 ) {}

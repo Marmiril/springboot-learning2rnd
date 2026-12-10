@@ -342,3 +342,57 @@ GET {{baseUrl}}/search?category=COMPUTERS&minPrice=300
 
 ### All filters
 GET {{baseUrl}}/search?category=PERIPHERALS&name=keyboard&minPrice=10&maxPrice=200&minStock=0&maxStock=50
+
+### Filtered products sorted by price [200]
+GET {{baseUrl}}/search?minPrice=100&sortBy=price&direction=DESC
+
+### First filtered page [200]
+GET {{baseUrl}}/search?minPrice=100&page=0&size=3
+
+### Second filtered page [200]
+GET {{baseUrl}}/search?minPrice=100&page=1&size=3
+
+### Combined filtering, sorting and pagination [200]
+GET {{baseUrl}}/search?category=COMPUTERS&minPrice=100&page=0&size=3&sortBy=price&direction=DESC
+
+### Invalid category [400]
+GET {{baseUrl}}/search?category=INVALID
+
+### Blank product name [400]
+GET {{baseUrl}}/search?name=%20
+
+### Negative minimum price [400]
+GET {{baseUrl}}/search?minPrice=-100
+
+### Negative maximum price [400]
+GET {{baseUrl}}/search?maxPrice=-100
+
+### Invalid price range [400]
+GET {{baseUrl}}/search?minPrice=500&maxPrice=100
+
+### Negative minimum stock [400]
+GET {{baseUrl}}/search?minStock=-5
+
+### Negative maximum stock [400]
+GET {{baseUrl}}/search?maxStock=-5
+
+### Invalid stock range [400]
+GET {{baseUrl}}/search?minStock=20&maxStock=5
+
+### Invalid sorting field [400]
+GET {{baseUrl}}/search?sortBy=color
+
+### Invalid sorting direction [400]
+GET {{baseUrl}}/search?direction=INVALID
+
+### Negative page [400]
+GET {{baseUrl}}/search?page=-1
+
+### Invalid page size [400]
+GET {{baseUrl}}/search?size=0
+
+### Exceed maximum page size [400]
+GET {{baseUrl}}/search?size=101
+
+### No matching products [200 - Empty page]
+GET {{baseUrl}}/search?name=nonexistentproduct12345

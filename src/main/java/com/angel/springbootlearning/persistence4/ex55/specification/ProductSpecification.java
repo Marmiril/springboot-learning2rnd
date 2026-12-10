@@ -1,5 +1,6 @@
 package com.angel.springbootlearning.persistence4.ex55.specification;
 
+import java.math.BigDecimal;
 import java.util.Locale;
 
 import org.springframework.data.jpa.domain.Specification;
@@ -25,4 +26,10 @@ public class ProductSpecification {
             );
     }
     
+    // Search products by minimum price.
+    public static Specification<Product> hasMinPrice(BigDecimal minPrice) {
+        return (root, query, criteriaBuilder) ->
+            criteriaBuilder.greaterThanOrEqualTo(root.get("price"), minPrice);
+    }
+
 }

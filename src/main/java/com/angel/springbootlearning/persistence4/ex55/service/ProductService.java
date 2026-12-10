@@ -144,7 +144,6 @@ public class ProductService {
         );
     }
 
-
     //////////// PERSONALIZED METHODS ///////////
     public ListProductResponse getLowStockProducts(Integer threshold)  {
         validateFields(threshold, "stock");
@@ -189,8 +188,6 @@ public class ProductService {
         return new ListProductResponse(products);
     }
 
-    
-
     public Page<ProductResponse> getPaginatedProducts(int page, int size) {
         validateFields(page, "page");
         validateFields(size, "size");
@@ -221,6 +218,39 @@ public class ProductService {
             ));
     }
 
+    public Page<ProductResponse> searchProducts(
+        Category category,
+        String name,
+        BigDecimal minPrice,
+        BigDecimal maxPrice,
+        Integer minStock,
+        Integer maxStock,
+        int page, 
+        int size,
+        String sortBy,
+        Sort.Direction direction) {
+
+        // Validate search fields and paginatio parameters
+        validateFilters(category, name, minPrice, maxPrice, minStock, maxStock);
+        validateFields(page, "page");
+        validateFields(size, "size");
+
+        if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) { throw new InvalidProduct ("Invalid sorting field: " + sortBy); }
+
+        // Biuld dinamic filtering conditions
+        Specification<Product> spec = buildSpecification(category, name, minPrice, maxPrice, minStock, maxStock);
+
+        // Combine sorting and pagination cirteria
+        Sort sort = Sort.by(direction, sortBy).and(Sort.by("id")) ;
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        // Execute the filtered query and map the page content
+        return repository.findAll(spec, pageable)
+            .map(product -> new ProductResponse(
+                mapper.toResponse(product),
+                "Product found successfully!"
+            ));
+    }
 
     ////////////// PRIVATE METHODS //////////////
     
@@ -269,7 +299,6 @@ public class ProductService {
         if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0) { throw new InvalidProduct("Minimum price cannot exceed maximum price!"); }        
         if (minStock != null && maxStock != null && minStock > maxStock) { throw new InvalidProduct("Minimum stock cannto exceed maximum stock!"); }
     }
-
 
     private Specification<Product> buildSpecification(
         Category category,

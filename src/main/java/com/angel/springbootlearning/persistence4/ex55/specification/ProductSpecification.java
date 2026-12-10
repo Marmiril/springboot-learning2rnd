@@ -32,4 +32,10 @@ public class ProductSpecification {
             criteriaBuilder.greaterThanOrEqualTo(root.get("price"), minPrice);
     }
 
+    // Filter products by maximun price
+    public static Specification<Product> hasMaxPrice(BigDecimal maxPrice) {
+        return (root, query, criteriaBuilder) -> 
+            criteriaBuilder.lessThanOrEqualTo(root.get("price"), maxPrice);
+    }
+
 }

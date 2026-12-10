@@ -48,5 +48,5 @@ public class ProductSpecification {
      public static Specification<Product> hasMaxStock(Integer maxStock) {
         return (root, query, criteriaBuilder) ->
             criteriaBuilder.lessThanOrEqualTo(root.get("stock"), maxStock);
-     }
+    }
 }

@@ -16,7 +16,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.data.jpa.domain.Specification;
 
+import com.angel.springbootlearning.persistence4.ex55.specification.ProductSpecification;
 import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ListProductResponse;
 import com.angel.springbootlearning.persistence4.ex55.dto.ProductRequest;
@@ -247,5 +249,27 @@ public class ProductService {
     }
 
     private Product getById(Long id) { return repository.findById(id).orElseThrow(() -> new ProductNotFound(id)); }
+
+    private Specification<Product> buildSpecification(
+        Category category,
+        String name,
+        BigDecimal minPrice,
+        BigDecimal maxPrice,
+        Integer minStock,
+        Integer maxStock
+    ) {
+        // Initialize the specifications without filtering conditions.
+        Specification<Product> spec = (root, query, cb) -> cb.conjunction();
+
+        // Add only the filtes provided by the user
+        if (category != null) { spec = spec.and(ProductSpecification.hasCategory(category)); }
+        if (name != null) { spec = spec.and(ProductSpecification.containsName(name)); }
+        if (minPrice != null) { spec = spec.and(ProductSpecification.hasMinPrice(minPrice)); }
+        if (maxPrice != null) { spec = spec.and(ProductSpecification.hasMaxPrice(maxPrice)); }
+        if (minStock != null) { spec = spec.and(ProductSpecification.hasMinStock(minStock)); }
+        if (maxStock != null) { spec = spec.and(ProductSpecification.hasMaxStock(maxStock)); }
+
+        return spec;
+    }
 
 }

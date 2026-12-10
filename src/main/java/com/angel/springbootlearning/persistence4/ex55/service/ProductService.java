@@ -202,6 +202,23 @@ public class ProductService {
             ));
     }
 
+    public Page<ProductResponse> getPaginatedSortedProducts(int page, int size, String sortBy, Sort.Direction direction) {
+        validateFields(page, "page");
+        validateFields(size, "size");
+
+        if (sortBy == null || !ALLOWED_SORT_FIELDS.contains(sortBy)) { throw new InvalidProduct("Invalid sorting field"); }
+
+        // Combine pagination and sorting criteria
+        Sort sort = Sort.by(direction, sortBy).and(Sort.by("id"));
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return repository.findAll(pageable)
+            .map(product -> new ProductResponse(
+                mapper.toResponse(product),
+                "Product found successfully!"
+            ));
+    }
+
 
     ////////////// PRIVATE METHODS //////////////
     

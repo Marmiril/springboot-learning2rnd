@@ -318,3 +318,27 @@ GET {{baseUrl}}/search?category=COMPUTERS
 
 ### Search by partial name
 GET {{baseUrl}}/search?name=keyboard
+
+### Seach by min price
+GET {{baseUrl}}/search?minPrice=100
+
+### Search by maximum price
+GET {{baseUrl}}/search?maxPrice=500
+
+### Min stock
+GET {{baseUrl}}/search?minStock=10
+
+### Max stock
+GET {{baseUrl}}/search?maxStock=10
+
+### By price range
+GET {{baseUrl}}/search?minPrice=100&maxPrice=500
+
+### By stock range
+GET {{baseUrl}}/search?minStock=5&maxStock=20
+
+### By Category & price
+GET {{baseUrl}}/search?category=COMPUTERS&minPrice=300
+
+### All filters
+GET {{baseUrl}}/search?category=PERIPHERALS&name=keyboard&minPrice=10&maxPrice=200&minStock=0&maxStock=50

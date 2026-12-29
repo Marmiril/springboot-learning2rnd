@@ -398,7 +398,6 @@ GET {{baseUrl}}/search?size=101
 GET {{baseUrl}}/search?name=nonexistentproduct12345
 
 ### Batch creation - Successful transaction [201]
-### Batch creation - Successful transaction [201]
 POST {{baseUrl}}/batch
 Content-Type: application/json
 
@@ -418,3 +417,30 @@ Content-Type: application/json
         "stock": 10
     }
 ]
+
+### Verify committed products [200]
+GET {{baseUrl}}/search?name=Batch
+
+### Batch creation - Rollback on duplicate SKU [409]
+POST {{baseUrl}}/batch
+Content-Type: application/json
+
+[
+    {
+        "name": "Rollback Test Monitor",
+        "sku": "BATCH-003",
+        "category": "PERIPHERALS",
+        "price": 199.99,
+        "stock": 10
+    },
+    {
+        "name": "Rollback Test Mouse",
+        "sku": "BATCH-001",
+        "category": "PERIPHERALS",
+        "price": 39.99,
+        "stock": 5
+    }
+]
+
+### Verify rollback [200 - Empty page]
+GET {{baseUrl}}/search?name=Rollback

@@ -250,6 +250,21 @@ public class ProductService {
         ));
     }
 
+    //* TRANSACCIONAL */
+    @Transactional
+    public ListProductResponse createProduct(List<ProductRequest> request) {
+        if (request == null || request.isEmpty()) {
+            throw new InvalidProduct("Product list cannot be empty");
+        }
+
+        List<ProductResponse> products = request.stream()
+            .map(this::createProduct)
+            .toList();
+        
+            return new ListProductResponse(products);
+        
+    }
+
     ////////////// PRIVATE METHODS //////////////
     
     private void validateFields(Object value, String field) {

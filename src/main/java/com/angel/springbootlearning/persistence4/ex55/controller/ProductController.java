@@ -110,4 +110,10 @@ public class ProductController {
     ) {
         return ResponseEntity.ok(service.searchProducts(request, page, size, sortBy, direction));
     }
+
+    @PostMapping("/batch")
+    public ResponseEntity<ListProductResponse> createProduct( @RequestBody List<ProductRequest> request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createProduct(request));
+    }
+    
 }

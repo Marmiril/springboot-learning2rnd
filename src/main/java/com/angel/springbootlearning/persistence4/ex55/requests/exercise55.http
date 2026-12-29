@@ -396,3 +396,25 @@ GET {{baseUrl}}/search?size=101
 
 ### No matching products [200 - Empty page]
 GET {{baseUrl}}/search?name=nonexistentproduct12345
+
+### Batch creation - Successful transaction [201]
+### Batch creation - Successful transaction [201]
+POST {{baseUrl}}/batch
+Content-Type: application/json
+
+[
+    {
+        "name": "Batch Gaming Mouse",
+        "sku": "BATCH-001",
+        "category": "PERIPHERALS",
+        "price": 29.99,
+        "stock": 15
+    },
+    {
+        "name": "Batch Gaming Keyboard",
+        "sku": "BATCH-002",
+        "category": "PERIPHERALS",
+        "price": 59.99,
+        "stock": 10
+    }
+]

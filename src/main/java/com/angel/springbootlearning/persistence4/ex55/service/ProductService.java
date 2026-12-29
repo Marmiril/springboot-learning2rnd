@@ -17,6 +17,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.transaction.annotation.Transactional;
+
 
 import com.angel.springbootlearning.persistence4.ex55.specification.ProductSpecification;
 import com.angel.springbootlearning.persistence4.ex55.dto.InventoryStatisticsResponse;

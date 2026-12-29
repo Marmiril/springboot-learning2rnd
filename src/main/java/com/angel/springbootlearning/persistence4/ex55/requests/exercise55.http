@@ -444,3 +444,33 @@ Content-Type: application/json
 
 ### Verify rollback [200 - Empty page]
 GET {{baseUrl}}/search?name=Rollback
+
+### Batch creation - Rollback on invalid price [400]
+POST {{baseUrl}}/batch
+Content-Type: application/json
+
+[
+    {
+        "name": "Validation Test Monitor",
+        "sku": "BATCH-004",
+        "category": "PERIPHERALS",
+        "price": 149.99,
+        "stock": 10
+    },
+    {
+        "name": "Validation Test Mouse",
+        "sku": "BATCH-005",
+        "category": "PERIPHERALS",
+        "price": -20,
+        "stock": 5
+    }
+]
+
+### Verify rollback [200 - Empty page]
+GET {{baseUrl}}/search?name=Validation%20Test
+
+### Empty batch [400]
+POST {{baseUrl}}/batch
+Content-Type: application/json
+
+[]

@@ -2474,3 +2474,56 @@ GET, POST, PUT, PATCH, DELETE
 
 **Status:**
 Done
+
+## Exercise 55 - Advanced Product Inventory Management
+
+**Purpose:**
+Build an advanced inventory management REST API using Spring Boot,
+Spring Data JPA and H2, including dynamic queries, pagination,
+sorting and transaction management.
+
+**URL:**
+http://localhost:8080/app/ex55/products
+
+**HTTP methods:**
+GET, POST, PUT, PATCH, DELETE
+
+**Main concepts:**
+
+- Persistent H2 database and Spring profiles.
+- Layered architecture and DTO mapping.
+- JPA entities and enum persistence.
+- JPQL queries using @Query.
+- Aggregate functions: COUNT, SUM, AVG and COALESCE.
+- GROUP BY and HAVING.
+- DTO projections.
+- Dynamic sorting with Sort.
+- Pagination with Pageable, PageRequest and Page.
+- Dynamic filtering with Specification.
+- JpaSpecificationExecutor.
+- Criteria API and combined predicates.
+- Transaction management with @Transactional.
+- Batch creation, commit and rollback.
+- Centralized exception handling.
+
+**Files:**
+`src/main/java/com/angel/springbootlearning/persistence4/ex55/`
+
+**Request file:**
+`src/main/java/com/angel/springbootlearning/persistence4/ex55/requests/exercise55.http`
+
+**Tested cases:**
+
+- Complete CRUD operations.
+- Duplicate SKUs and missing products.
+- Invalid request data.
+- Inventory value and category statistics.
+- Dynamic sorting and pagination.
+- Individual and combined search filters.
+- Successful batch creation and transaction commit.
+- Transaction rollback on duplicate SKU.
+- Transaction rollback on invalid product data.
+- Empty batch rejection.
+
+**Status:**
+Done

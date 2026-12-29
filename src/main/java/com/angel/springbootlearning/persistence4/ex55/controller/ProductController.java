@@ -42,31 +42,31 @@ public class ProductController {
     public ProductController(ProductService service) { this.service = service; }
 
     @PostMapping 
-    public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest request) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createProduct(request)); }
+    public ResponseEntity<ProductResponse>     createProduct(@RequestBody ProductRequest request) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createProduct(request)); }
 
     @GetMapping
     public ResponseEntity<ListProductResponse> getAllProducts() { return ResponseEntity.ok(service.getAllProducts()); }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductResponse> getProductById(@PathVariable Long id) { return ResponseEntity.ok(service.getProductById(id)); }
+    public ResponseEntity<ProductResponse>     getProductById(@PathVariable Long id) { return ResponseEntity.ok(service.getProductById(id)); }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.updateProduct(id, request)); }
+    public ResponseEntity<ProductResponse>     updateProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.updateProduct(id, request)); }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ProductResponse> patchProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.patchProduct(id, request)); }
+    public ResponseEntity<ProductResponse>     patchProduct(@PathVariable Long id, @RequestBody ProductRequest request) { return ResponseEntity.ok(service.patchProduct(id, request)); }
     
     @DeleteMapping("/{id}")
-    public ResponseEntity<ProductResponse> deleteProductById(@PathVariable Long id) { return ResponseEntity.ok(service.deleteProductById(id)); }
+    public ResponseEntity<ProductResponse>     deleteProductById(@PathVariable Long id) { return ResponseEntity.ok(service.deleteProductById(id)); }
     
     @GetMapping("/low-stock")
     public ResponseEntity<ListProductResponse> getLowStockProducts(@RequestParam Integer threshold) { return ResponseEntity.ok(service.getLowStockProducts(threshold)); }
 
     @GetMapping("/inventory-value")
-    public ResponseEntity<BigDecimal> getTotalInventoryValue() { return ResponseEntity.ok(service.getTotalInventoryValue()); }
+    public ResponseEntity<BigDecimal>          getTotalInventoryValue() { return ResponseEntity.ok(service.getTotalInventoryValue()); }
 
     @GetMapping(value = "/inventory-value", params= "category")    
-    public ResponseEntity<BigDecimal> getTotalValueByCategory(@RequestParam Category category) { return ResponseEntity.ok(service.getTotalValueByCategory(category)); }
+    public ResponseEntity<BigDecimal>          getTotalValueByCategory(@RequestParam Category category) { return ResponseEntity.ok(service.getTotalValueByCategory(category)); }
 
     @GetMapping("above-average-price")
     public ResponseEntity<ListProductResponse> getProductsAboveAvgPrice() { return ResponseEntity.ok(service.getProductsAboveAvgPrice()); }

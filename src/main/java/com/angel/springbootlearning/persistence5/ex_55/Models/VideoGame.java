@@ -39,7 +39,13 @@ public class VideoGame {
     public Long       getId       () { return        id; }
     public String     getName     () { return      name; }
     public String     getDeveloper() { return developer; }
-    public Platform   getPlatfrom () { return  platform; }
+    public Platform   getPlatform () { return  platform; }
     public Integer    getYear     () { return      year; }
     public BigDecimal getPrice    () { return     price; }
+
+    public void setName      (String name)       { this.name      = name     ; }
+    public void setDeveloper (String developer)  { this.developer = developer; }
+    public void setPlatform  (Platform platform) { this.platform  = platform ; }
+    public void setYear      (Integer year)      { this.year      = year     ; }
+    public void serPrice     (BigDecimal price)  { this.price     = price    ; }
 }

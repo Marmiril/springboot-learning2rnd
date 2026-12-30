@@ -30,9 +30,16 @@ public class VideoGame {
     private Platform platform;
     
     @Column
-    private Integer releaseYear;
+    private Integer year;
 
     @Column
     private BigDecimal price;
 
+    
+    public Long       getId       () { return        id; }
+    public String     getName     () { return      name; }
+    public String     getDeveloper() { return developer; }
+    public Platform   getPlatfrom () { return  platform; }
+    public Integer    getYear     () { return      year; }
+    public BigDecimal getPrice    () { return     price; }
 }

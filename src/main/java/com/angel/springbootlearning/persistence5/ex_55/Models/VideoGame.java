@@ -22,7 +22,7 @@ public class VideoGame {
     @Column(nullable=false)
     private String name;
 
-    @Column(nullable=false, unique=true)
+    @Column(nullable=false)
     private String developer;
 
     @Enumerated(EnumType.STRING)
@@ -43,9 +43,9 @@ public class VideoGame {
     public Integer    getYear     () { return      year; }
     public BigDecimal getPrice    () { return     price; }
 
-    public void setName      (String name)       { this.name      = name     ; }
-    public void setDeveloper (String developer)  { this.developer = developer; }
-    public void setPlatform  (Platform platform) { this.platform  = platform ; }
-    public void setYear      (Integer year)      { this.year      = year     ; }
-    public void serPrice     (BigDecimal price)  { this.price     = price    ; }
+    public void setName      (String       name) { this.name      =     name ; }
+    public void setDeveloper (String  developer) { this.developer = developer; }
+    public void setPlatform  (Platform platform) { this.platform  =  platform; }
+    public void setYear      (Integer      year) { this.year      =      year; }
+    public void serPrice     (BigDecimal  price) { this.price     =     price; }
 }

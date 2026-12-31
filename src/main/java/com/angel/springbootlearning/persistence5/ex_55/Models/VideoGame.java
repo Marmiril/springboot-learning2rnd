@@ -15,6 +15,7 @@ import jakarta.persistence.Table;
 @Entity(name="videoGame")
 public class VideoGame {
 
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,6 +35,14 @@ public class VideoGame {
 
     @Column
     private BigDecimal price;
+
+    public VideoGame(String name, String developer, Platform platform, Integer year, BigDecimal price) {
+        this.name = name;
+        this.developer = developer;
+        this.platform = platform;
+        this.year = year;
+        this.price = price;
+    }
 
     
     public Long       getId       () { return        id; }
